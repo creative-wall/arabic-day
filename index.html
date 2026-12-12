@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة إلى لغتي العربية | اليوم العالمي للغة العربية</title>
+    <!-- تحميل مكتبة Tailwind CSS للتصميم المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خطوط عربية أنيقة من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- تحميل أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            850: '#064e3b',
+                            950: '#022c22',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#d97706',
+                            600: '#b45309',
+                        },
+                        sand: {
+                            50: '#fdfbf7',
+                            100: '#f7f3e8',
+                            200: '#ede5d0',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-sand-50 text-slate-800 font-sans antialiased selection:bg-amber-200 selection:text-emerald-950 min-h-screen flex flex-col">
+
+    <!-- خلفية زخرفية هندسية خفيفة في الأعلى -->
+    <div class="relative bg-gradient-to-bl from-emerald-950 via-emerald-900 to-teal-950 text-white overflow-hidden shadow-xl">
+        <!-- نقوش عربية شفافة باستخدام SVG -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="arabesque" width="60" height="60" patternUnits="userSpaceOnUse">
+                        <path d="M30 0 L60 30 L30 60 L0 30 Z M30 10 L50 30 L30 50 L10 30 Z" fill="none" stroke="#fbbf24" stroke-width="1"/>
+                        <circle cx="30" cy="30" r="5" fill="none" stroke="#fbbf24" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#arabesque)" />
+            </svg>
+        </div>
+
+        <!-- شريط علوي للمشاركة والصلاحيات -->
+        <header class="relative z-10 max-w-5xl mx-auto px-4 pt-5 pb-2 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-amber-400/30 text-amber-200 text-xs sm:text-sm font-medium">
+                <i class="fa-solid fa-feather-pointed text-amber-400"></i>
+                <span>اليوم العالمي للغة العربية • ١٨ ديسمبر</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- شارة الدور الحالي -->
+                <span id="roleBadge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-800/90 text-amber-300 border border-amber-400/40">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span id="roleBadgeText">طالبة</span>
+                </span>
+
+                <!-- زر دخول المعلمة / الإدارة -->
+                <button id="openAuthModalBtn" type="button" class="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white font-bold px-3.5 py-2 rounded-full text-xs sm:text-sm border border-white/20 transition-all cursor-pointer">
+                    <i class="fa-solid fa-key text-amber-300"></i>
+                    <span id="authBtnLabel">دخول المعلمة / الإدارة</span>
+                </button>
+
+                <!-- زر مشاركة الرابط -->
+                <button id="shareSiteBtn" type="button" class="flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold px-4 py-2 rounded-full text-xs sm:text-sm shadow-lg transition-all duration-200 active:scale-95 cursor-pointer">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <span>مشاركة الرابط</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- القسم الترحيبي الرئيسي -->
+        <div class="relative z-10 max-w-4xl mx-auto px-4 pt-5 pb-12 text-center">
+            <div class="inline-block mb-3 px-4 py-1 rounded-full bg-emerald-800/80 border border-emerald-600/50 text-emerald-200 text-xs sm:text-sm">
+                بوحٌ ووفاءٌ للغة الضاد
+            </div>
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-l from-amber-200 via-amber-400 to-yellow-200 leading-tight mb-4 drop-shadow-sm">
+                رسالة إلى لغتي العربية
+            </h1>
+            <p class="font-serif text-lg sm:text-xl md:text-2xl text-emerald-100/90 max-w-2xl mx-auto leading-relaxed mb-5">
+                «إِنَّ الَّذِي مَلَأَ اللُّغَاتِ مَحَاسِنًا ... جَعَلَ الجَمَالَ وَسِرَّهُ فِي الضَّادِ»
+            </p>
+
+            <!-- بطاقة بيانات المدرسة والمعلمة والمديرة -->
+            <div id="schoolInfoBanner" class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-6 bg-emerald-950/70 backdrop-blur-md border border-amber-400/30 px-5 py-3 rounded-2xl text-xs sm:text-sm text-emerald-100 shadow-lg">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-school text-amber-400"></i>
+                    <span class="text-emerald-300/80">المدرسة:</span>
+                    <strong id="displaySchoolName" class="text-white">المتوسطة / الثانوية للبنات</strong>
+                </div>
+                <span class="hidden sm:inline text-amber-400/40">|</span>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-chalkboard-user text-amber-400"></i>
+                    <span class="text-emerald-300/80">إشراف المعلمة:</span>
+                    <strong id="displayTeacherName" class="text-white">معلمة اللغة العربية</strong>
+                </div>
+                <span class="hidden sm:inline text-amber-400/40">|</span>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-user-tie text-amber-400"></i>
+                    <span class="text-emerald-300/80">مديرة المدرسة:</span>
+                    <strong id="displayPrincipalName" class="text-white">مديرة المدرسة</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- موجة ديكورية سفلية -->
+        <div class="relative z-10 w-full overflow-hidden leading-none">
+            <svg class="relative block w-full h-8 sm:h-12 text-sand-50" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,119.86,192.39,105.7,236.5,95.55,277.31,73.1,321.39,56.44Z" fill="currentColor"></path>
+            </svg>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 -mt-4 sm:-mt-6 pb-16 relative z-20">
+        
+        <!-- لوحة تحكم المسؤولة العامة -->
+        <section id="superAdminPanel" class="hidden bg-slate-900 text-white rounded-3xl shadow-2xl border-2 border-amber-400 p-5 sm:p-8 mb-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-700">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center text-xl font-bold shadow-md">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-amber-400">لوحة تحكم المسؤولة العامة</h2>
+                        <p class="text-xs text-slate-300">إنشاء روابط مستقلة معزولة البيانات لكل معلمة والتحكم الكامل</p>
+                    </div>
+                </div>
+                <button type="button" id="adminLogoutBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
+                    تسجيل الخروج
+                </button>
+            </div>
+
+            <!-- نموذج إنشاء رابط مستقل لمعلمة -->
+            <form id="createTeacherForm" class="bg-slate-800/80 p-5 rounded-2xl border border-slate-700 space-y-4 mb-6">
+                <h3 class="text-base font-bold text-amber-300 flex items-center gap-2">
+                    <i class="fa-solid fa-plus-circle"></i>
+                    <span>إنشاء رابط موقع مستقل لمعلمة جديدة</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">اسم المدرسة *</label>
+                        <input type="text" id="newSchoolName" required placeholder="مثال: الثانوية الخامسة للبنات" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:border-amber-400 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">اسم المعلمة صاحبة الرابط *</label>
+                        <input type="text" id="newTeacherName" required placeholder="مثال: أ. نورة العتيبي" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:border-amber-400 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">اسم مديرة المدرسة *</label>
+                        <input type="text" id="newPrincipalName" required placeholder="مثال: أ. سارة القحطاني" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:border-amber-400 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">رمز دخول المعلمة السري (خاص بها فقط) *</label>
+                        <input type="text" id="newTeacherPin" required minlength="4" placeholder="مثال: 4829" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-amber-300 font-mono text-sm focus:border-amber-400 focus:outline-none">
+                    </div>
+                </div>
+                <button type="submit" id="createTeacherBtn" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-lg cursor-pointer transition-all">
+                    <i class="fa-solid fa-link ml-1"></i>
+                    <span>إنشاء الرابط المستقل وحفظه في قاعدة البيانات</span>
+                </button>
+            </form>
+
+            <!-- قائمة روابط المعلمات المنشأة -->
+            <div>
+                <h3 class="text-base font-bold text-white mb-3 flex items-center justify-between">
+                    <span>المواقع المستقلة للمعلمات (<span id="teachersCount">0</span>)</span>
+                    <span class="text-xs font-normal text-slate-400">كل رابط معزول تماماً عن الآخر</span>
+                </h3>
+                <div id="teachersList" class="space-y-3 max-h-96 overflow-y-auto pr-1">
+                    <!-- يتم إدراج المعلمات هنا -->
+                </div>
+            </div>
+        </section>
+
+        <!-- شريط تحكم المعلمة صاحبة الرابط -->
+        <section id="teacherControlBar" class="hidden bg-emerald-950 text-white rounded-3xl shadow-xl border-2 border-amber-400/70 p-5 mb-8">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-400 text-emerald-950 flex items-center justify-center text-lg font-bold shrink-0">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-amber-300">لوحة إشراف المعلمة</h2>
+                        <p class="text-xs text-emerald-200/80">يمكنكِ إدارة استقبال المشاركات، حذف غير المناسب، وتحميل الوسائط</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" id="toggleSubmissionsBtn" class="flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer bg-amber-500 text-emerald-950 hover:bg-amber-400">
+                        <i id="toggleSubmissionsIcon" class="fa-solid fa-lock"></i>
+                        <span id="toggleSubmissionsText">إيقاف استقبال المشاركات</span>
+                    </button>
+
+                    <button type="button" id="teacherLogoutBtn" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold cursor-pointer">
+                        خروج من الإشراف
+                    </button>
+                </div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-emerald-800/80 flex items-center gap-2 text-xs text-emerald-300/80">
+                <i class="fa-solid fa-circle-info text-amber-400"></i>
+                <span>ملاحظة: بيانات المدرسة، التصميم، والروابط محمية ومقفلة من قبل الإدارة العامة.</span>
+            </div>
+        </section>
+
+        <!-- تنبيه إغلاق استقبال المشاركات للطالبات -->
+        <div id="submissionsClosedBanner" class="hidden bg-amber-50 border-2 border-amber-400 rounded-3xl p-6 sm:p-8 mb-10 text-center shadow-md">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <h2 class="text-xl font-bold text-emerald-950 mb-2">تم إيقاف استقبال المشاركات الجديدة حالياً</h2>
+            <p class="text-sm text-slate-600 max-w-md mx-auto">
+                أغلقت المعلمة باب إضافة المشاركات في الوقت الحالي. يمكنكِ تصفح ومشاهدة جميع مشاركات الطالبات الرائعة بالأسفل.
+            </p>
+        </div>
+
+        <!-- بطاقة إضافة مشاركة جديدة -->
+        <section id="submissionFormSection" aria-labelledby="form-heading" class="bg-white rounded-3xl shadow-xl border border-amber-200/70 p-5 sm:p-8 mb-12">
+            <div class="flex items-center gap-3 mb-6 pb-4 border-b border-sand-200">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-900 text-amber-400 flex items-center justify-center text-xl shadow-md shrink-0">
+                    <i class="fa-solid fa-pen-nib"></i>
+                </div>
+                <div>
+                    <h2 id="form-heading" class="text-xl sm:text-2xl font-bold text-emerald-950">أضيفي رسالتكِ إلى الحائط</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">ستظهر مشاركتكِ مباشرة لجميع الطالبات والزائرات في هذه الصفحة</p>
+                </div>
+            </div>
+
+            <form id="contributionForm" class="space-y-5">
+                <div>
+                    <label for="participantName" class="block text-sm font-bold text-emerald-950 mb-2">
+                        اسم الطالبة / المشاركة <span class="text-rose-600">*</span>
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 pointer-events-none">
+                            <i class="fa-regular fa-user"></i>
+                        </span>
+                        <input type="text" id="participantName" required maxlength="60" placeholder="اكتبي اسمكِ الثلاثي أو لقبكِ..." 
+                            class="w-full pr-10 pl-4 py-3 bg-sand-50 border border-sand-200 rounded-2xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white transition-all">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-emerald-950 mb-2">نوع المشاركة</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" role="tablist">
+                        <button type="button" data-type="text" class="type-btn active flex items-center justify-center gap-2 py-3 px-3 rounded-2xl border-2 border-emerald-800 bg-emerald-900 text-white font-bold text-sm transition-all cursor-pointer">
+                            <i class="fa-solid fa-quote-right"></i>
+                            <span>عبارة / خاطرة</span>
+                        </button>
+                        <button type="button" data-type="image" class="type-btn flex items-center justify-center gap-2 py-3 px-3 rounded-2xl border-2 border-sand-200 bg-sand-50 text-slate-700 hover:border-amber-400 font-bold text-sm transition-all cursor-pointer">
+                            <i class="fa-regular fa-image"></i>
+                            <span>صورة / لوحة</span>
+                        </button>
+                        <button type="button" data-type="video" class="type-btn flex items-center justify-center gap-2 py-3 px-3 rounded-2xl border-2 border-sand-200 bg-sand-50 text-slate-700 hover:border-amber-400 font-bold text-sm transition-all cursor-pointer">
+                            <i class="fa-solid fa-video"></i>
+                            <span>مقطع فيديو</span>
+                        </button>
+                        <button type="button" data-type="audio" class="type-btn flex items-center justify-center gap-2 py-3 px-3 rounded-2xl border-2 border-sand-200 bg-sand-50 text-slate-700 hover:border-amber-400 font-bold text-sm transition-all cursor-pointer">
+                            <i class="fa-solid fa-microphone"></i>
+                            <span>تسجيل صوتي</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="textInputContainer">
+                    <label for="messageText" id="messageTextLabel" class="block text-sm font-bold text-emerald-950 mb-2">
+                        رسالتكِ إلى اللغة العربية <span class="text-rose-600">*</span>
+                    </label>
+                    <textarea id="messageText" rows="4" maxlength="1000" placeholder="اكتبي هنا عبارة حب، بيتاً شعرياً، أو خاطرة تعبّر عن اعتزازكِ بلغتنا العربية..." 
+                        class="w-full p-4 bg-sand-50 border border-sand-200 rounded-2xl text-slate-800 placeholder-slate-400 font-serif text-lg leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:bg-white transition-all resize-y"></textarea>
+                    <div class="flex justify-end mt-1">
+                        <span id="charCount" class="text-xs text-slate-400">0 / 1000</span>
+                    </div>
+                </div>
+
+                <div id="imageInputContainer" class="hidden space-y-3">
+                    <label class="block text-sm font-bold text-emerald-950">اختاري صورة أو تصميم خط عربي</label>
+                    <label for="imageFile" class="flex flex-col items-center justify-center w-full p-6 border-2 border-dashed border-amber-400/80 rounded-2xl bg-amber-50/40 hover:bg-amber-50 cursor-pointer transition-all">
+                        <i class="fa-solid fa-cloud-arrow-up text-3xl text-amber-600 mb-2"></i>
+                        <span class="text-sm font-bold text-emerald-950">اضغطي هنا لاختيار صورة من جهازكِ</span>
+                        <span class="text-xs text-slate-500 mt-1">يتم ضغط الصورة تلقائياً لضمان سرعة العرض والحفظ</span>
+                        <input type="file" id="imageFile" accept="image/*" class="hidden">
+                    </label>
+                    <div id="imagePreviewBox" class="hidden relative rounded-2xl overflow-hidden border border-sand-200 bg-sand-100 max-h-72 flex items-center justify-center">
+                        <img id="imagePreview" src="" alt="معاينة الصورة" class="max-h-72 w-auto object-contain">
+                        <button type="button" id="removeImageBtn" class="absolute top-2 left-2 bg-rose-600 text-white w-8 h-8 rounded-full shadow-md flex items-center justify-center hover:bg-rose-700 cursor-pointer">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="videoInputContainer" class="hidden space-y-3">
+                    <label class="block text-sm font-bold text-emerald-950">اختاري مقطع فيديو قصير</label>
+                    <label for="videoFile" class="flex flex-col items-center justify-center w-full p-6 border-2 border-dashed border-emerald-500/70 rounded-2xl bg-emerald-50/40 hover:bg-emerald-50 cursor-pointer transition-all">
+                        <i class="fa-solid fa-film text-3xl text-emerald-700 mb-2"></i>
+                        <span class="text-sm font-bold text-emerald-950">اضغطي لاختيار فيديو (إلقاء شعري أو تهنئة)</span>
+                        <span class="text-xs text-slate-500 mt-1">يفضل أن يكون المقطع قصيراً وخفيفاً لسهولة التحميل لجميع الزائرات</span>
+                        <input type="file" id="videoFile" accept="video/*" class="hidden">
+                    </label>
+                    <div id="videoPreviewBox" class="hidden relative rounded-2xl overflow-hidden border border-sand-200 bg-black">
+                        <video id="videoPreview" controls class="w-full max-h-72"></video>
+                        <button type="button" id="removeVideoBtn" class="absolute top-2 left-2 bg-rose-600 text-white w-8 h-8 rounded-full shadow-md flex items-center justify-center hover:bg-rose-700 cursor-pointer">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="audioInputContainer" class="hidden space-y-4">
+                    <div class="p-5 rounded-2xl bg-gradient-to-br from-emerald-50 to-amber-50/60 border border-emerald-200/80 text-center space-y-3">
+                        <p class="text-sm font-bold text-emerald-950">سجّلي صوتكِ مباشرة بإلقاء قصيدة أو كلمة للغة العربية</p>
+                        
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <button type="button" id="startRecordBtn" class="flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white font-bold px-5 py-2.5 rounded-full shadow-md transition-all cursor-pointer">
+                                <i class="fa-solid fa-microphone"></i>
+                                <span>بدء التسجيل الصوتي</span>
+                            </button>
+                            <button type="button" id="stopRecordBtn" class="hidden flex items-center gap-2 bg-slate-800 hover:bg-slate-900 text-white font-bold px-5 py-2.5 rounded-full shadow-md transition-all cursor-pointer">
+                                <i class="fa-solid fa-stop"></i>
+                                <span>إيقاف التسجيل (<span id="recordTimer">00:00</span>)</span>
+                            </button>
+                        </div>
+
+                        <div class="text-xs text-slate-500">أو يمكنكِ رفع ملف صوتي جاهز من جهازكِ:</div>
+                        <div>
+                            <label for="audioFile" class="inline-flex items-center gap-2 px-4 py-2 bg-white border border-sand-300 rounded-full text-xs font-bold text-emerald-900 hover:bg-sand-100 cursor-pointer transition-all">
+                                <i class="fa-solid fa-upload"></i>
+                                <span>رفع ملف صوتي</span>
+                                <input type="file" id="audioFile" accept="audio/*" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="audioPreviewBox" class="hidden flex items-center justify-between gap-3 p-3 bg-sand-100 rounded-2xl border border-sand-200">
+                        <audio id="audioPreview" controls class="w-full h-10"></audio>
+                        <button type="button" id="removeAudioBtn" class="bg-rose-600 text-white w-9 h-9 rounded-full shrink-0 flex items-center justify-center hover:bg-rose-700 cursor-pointer" title="حذف الصوت">
+                            <i class="fa-solid fa-trash-can text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" id="submitBtn" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-l from-emerald-900 via-emerald-800 to-teal-900 hover:from-emerald-800 hover:to-teal-800 text-amber-300 font-bold text-base sm:text-lg shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-3 active:scale-[0.99] cursor-pointer">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span id="submitBtnText">إرسال المشاركة ونشرها للجميع</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- قسم عرض جميع المشاركات -->
+        <section aria-labelledby="wall-heading">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-700 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <div>
+                        <h2 id="wall-heading" class="text-xl sm:text-2xl font-bold text-emerald-950">حائط رسائل المحبين</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">تحديث مباشر وفوري لجميع المشاركات الخاصة بهذا الرابط</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-sand-200 shadow-sm text-sm font-bold text-emerald-900">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>عدد المشاركات: <span id="contributionsCount">0</span></span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar">
+                <button type="button" data-filter="all" class="filter-btn active px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-emerald-900 text-white whitespace-nowrap cursor-pointer transition-all">الكل</button>
+                <button type="button" data-filter="text" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-sand-200 hover:border-emerald-700 whitespace-nowrap cursor-pointer transition-all">عبارات وخواطر</button>
+                <button type="button" data-filter="image" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-sand-200 hover:border-emerald-700 whitespace-nowrap cursor-pointer transition-all">صور ولوحات</button>
+                <button type="button" data-filter="video" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-sand-200 hover:border-emerald-700 whitespace-nowrap cursor-pointer transition-all">فيديوهات</button>
+                <button type="button" data-filter="audio" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-sand-200 hover:border-emerald-700 whitespace-nowrap cursor-pointer transition-all">تسجيلات صوتية</button>
+            </div>
+
+            <div id="loadingState" class="text-center py-16 bg-white rounded-3xl border border-sand-200">
+                <div class="inline-block w-10 h-10 border-4 border-emerald-800 border-t-amber-400 rounded-full animate-spin mb-3"></div>
+                <p class="text-slate-600 font-medium">جاري تحميل رسائل المحبين للغة العربية...</p>
+            </div>
+
+            <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-sand-200">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-feather"></i>
+                </div>
+                <h3 class="text-lg font-bold text-emerald-950 mb-1">لا توجد مشاركات في هذا القسم بعد</h3>
+                <p class="text-sm text-slate-500">كوني أول من يخطّ رسالة وفاء للغتنا العربية الجميلة!</p>
+            </div>
+
+            <div id="contributionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            </div>
+        </section>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-emerald-950 text-emerald-200/80 py-8 px-4 text-center border-t border-emerald-900">
+        <div class="max-w-4xl mx-auto space-y-2">
+            <p class="font-serif text-lg text-amber-300">«لغتي هويتي.. وفخر انتمائي»</p>
+            <p class="text-xs sm:text-sm">مبادرة تفاعلية للاحتفاء باليوم العالمي للغة العربية</p>
+        </div>
+    </footer>
+
+    <!-- نافذة تسجيل الدخول -->
+    <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-amber-200">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-emerald-950 flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-amber-600"></i>
+                    <span>بوابة الصلاحيات والإشراف</span>
+                </h3>
+                <button type="button" id="closeAuthModal" class="w-8 h-8 rounded-full bg-sand-100 text-slate-600 hover:bg-sand-200 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 p-1 bg-sand-100 rounded-2xl mb-5">
+                <button type="button" id="tabTeacherLogin" class="py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-900 text-white transition-all cursor-pointer">
+                    دخول المعلمة (صاحبة الرابط)
+                </button>
+                <button type="button" id="tabAdminLogin" class="py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-emerald-950 transition-all cursor-pointer">
+                    دخول المسؤولة العامة
+                </button>
+            </div>
+
+            <form id="teacherLoginForm" class="space-y-4">
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    أدخلي رمز الدخول الخاص برابطكِ للتحكم في استقبال المشاركات، حذف غير المناسب، وتحميل ملفات الطالبات.
+                </p>
+                <div>
+                    <label class="block text-xs font-bold text-emerald-950 mb-1">رمز المعلمة السري</label>
+                    <input type="password" id="teacherPinInput" required placeholder="أدخلي الرمز السري..." class="w-full px-4 py-3 bg-sand-50 border border-sand-200 rounded-2xl text-center font-mono text-lg tracking-widest focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                </div>
+                <button type="submit" id="verifyTeacherBtn" class="w-full py-3 rounded-2xl bg-emerald-900 hover:bg-emerald-800 text-amber-300 font-bold text-sm shadow-md cursor-pointer">
+                    تحقق ودخول لوحة المعلمة
+                </button>
+            </form>
+
+            <form id="adminLoginForm" class="hidden space-y-4">
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    أدخلي الرمز السري للمسؤولة العامة لإنشاء روابط مستقلة للمعلمات وإدارة جميع المواقع.
+                </p>
+                <div>
+                    <label class="block text-xs font-bold text-emerald-950 mb-1">رمز المسؤولة العامة</label>
+                    <input type="password" id="adminPinInput" required placeholder="أدخلي الرمز الرئيسي..." class="w-full px-4 py-3 bg-sand-50 border border-sand-200 rounded-2xl text-center font-mono text-lg tracking-widest focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <button type="submit" id="verifyAdminBtn" class="w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-sm shadow-md cursor-pointer">
+                    دخول المسؤولة العامة
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد الحذف المخصصة -->
+    <div id="deleteConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-rose-200 text-center">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-1">تأكيد حذف المشاركة</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mb-5">
+                هل أنتِ متأكدة من حذف هذه المشاركة نهائياً من قاعدة البيانات؟ لا يمكن التراجع عن هذا الإجراء.
+            </p>
+            <div class="flex items-center gap-3">
+                <button type="button" id="confirmDeleteBtn" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm cursor-pointer">
+                    نعم، احذف المشاركة
+                </button>
+                <button type="button" id="cancelDeleteBtn" class="flex-1 py-2.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-slate-700 font-bold text-sm cursor-pointer">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة مشاركة الرابط -->
+    <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-amber-200">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-emerald-950 flex items-center gap-2">
+                    <i class="fa-solid fa-share-nodes text-amber-600"></i>
+                    <span>مشاركة رابط الموقع</span>
+                </h3>
+                <button type="button" id="closeShareModal" class="w-8 h-8 rounded-full bg-sand-100 text-slate-600 hover:bg-sand-200 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                انسخي الرابط أدناه وشاركيه مع الطالبات ليتمكنّ من إضافة رسائلهن ومشاهدة مشاركات زميلاتهن في هذا الفصل/المدرسة:
+            </p>
+            <div class="flex items-center gap-2 bg-sand-50 p-2 rounded-2xl border border-sand-200 mb-4">
+                <input type="text" id="shareUrlInput" readonly class="w-full bg-transparent text-xs sm:text-sm text-slate-700 px-2 focus:outline-none text-left" dir="ltr">
+                <button type="button" id="copyUrlBtn" class="bg-emerald-900 hover:bg-emerald-800 text-amber-300 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm shrink-0 transition-all cursor-pointer">
+                    نسخ الرابط
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إشعارات مخصصة -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 left-5 sm:left-auto sm:w-96 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div id="toastCard" class="bg-emerald-950 text-white px-5 py-4 rounded-2xl shadow-2xl border border-amber-400/40 flex items-center gap-3">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-amber-400 text-xl shrink-0"></i>
+            <p id="toastMessage" class="text-sm font-medium leading-snug"></p>
+        </div>
+    </div>
+
+    <!-- سكريبت التطبيق ونظام الصلاحيات وقاعدة البيانات السحابية -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDoslRE7UMprupqMkRAEfNot3lHupftFfs",
+            authDomain: "arabic-language-day.firebaseapp.com",
+            projectId: "arabic-language-day",
+            storageBucket: "arabic-language-day.firebasestorage.app",
+            messagingSenderId: "270591857441",
+            appId: "1:270591857441:web:b6f0e2ec256ae37cd3e460"
+        };
+        const appId = 'arabic-language-day-prod';
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const siteId = (urlParams.get('site') || 'default').replace(/[^a-zA-Z0-9_-]/g, '');
+
+        const MASTER_ADMIN_PIN = 'admin2026';
+
+        let currentUser = null;
+        let currentRole = 'student';
+        let verifiedTeacherPin = null;
+        let siteConfig = {
+            schoolName: 'المتوسطة / الثانوية للبنات',
+            teacherName: 'معلمة اللغة العربية',
+            principalName: 'مديرة المدرسة',
+            isOpen: true,
+            teacherPin: '1234'
+        };
+
+        let selectedType = 'text';
+        let currentFilter = 'all';
+        let allContributions = [];
+        let pendingDeleteId = null;
+
+        let preparedMediaData = null;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let recordInterval = null;
+        let recordSeconds = 0;
+
+        const roleBadge = document.getElementById('roleBadge');
+        const roleBadgeText = document.getElementById('roleBadgeText');
+        const authBtnLabel = document.getElementById('authBtnLabel');
+        const superAdminPanel = document.getElementById('superAdminPanel');
+        const teacherControlBar = document.getElementById('teacherControlBar');
+        const submissionsClosedBanner = document.getElementById('submissionsClosedBanner');
+        const submissionFormSection = document.getElementById('submissionFormSection');
+
+        const displaySchoolName = document.getElementById('displaySchoolName');
+        const displayTeacherName = document.getElementById('displayTeacherName');
+        const displayPrincipalName = document.getElementById('displayPrincipalName');
+
+        const toggleSubmissionsBtn = document.getElementById('toggleSubmissionsBtn');
+        const toggleSubmissionsIcon = document.getElementById('toggleSubmissionsIcon');
+        const toggleSubmissionsText = document.getElementById('toggleSubmissionsText');
+
+        const form = document.getElementById('contributionForm');
+        const participantNameInput = document.getElementById('participantName');
+        const messageTextInput = document.getElementById('messageText');
+        const messageTextLabel = document.getElementById('messageTextLabel');
+        const charCount = document.getElementById('charCount');
+        const typeBtns = document.querySelectorAll('.type-btn');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        const imageInputContainer = document.getElementById('imageInputContainer');
+        const videoInputContainer = document.getElementById('videoInputContainer');
+        const audioInputContainer = document.getElementById('audioInputContainer');
+        const imageFileInput = document.getElementById('imageFile');
+        const imagePreviewBox = document.getElementById('imagePreviewBox');
+        const imagePreview = document.getElementById('imagePreview');
+        const removeImageBtn = document.getElementById('removeImageBtn');
+        const videoFileInput = document.getElementById('videoFile');
+        const videoPreviewBox = document.getElementById('videoPreviewBox');
+        const videoPreview = document.getElementById('videoPreview');
+        const removeVideoBtn = document.getElementById('removeVideoBtn');
+        const startRecordBtn = document.getElementById('startRecordBtn');
+        const stopRecordBtn = document.getElementById('stopRecordBtn');
+        const recordTimer = document.getElementById('recordTimer');
+        const audioFileInput = document.getElementById('audioFile');
+        const audioPreviewBox = document.getElementById('audioPreviewBox');
+        const audioPreview = document.getElementById('audioPreview');
+        const removeAudioBtn = document.getElementById('removeAudioBtn');
+
+        const submitBtn = document.getElementById('submitBtn');
+        const submitBtnText = document.getElementById('submitBtnText');
+        const contributionsGrid = document.getElementById('contributionsGrid');
+        const contributionsCount = document.getElementById('contributionsCount');
+        const loadingState = document.getElementById('loadingState');
+        const emptyState = document.getElementById('emptyState');
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toastNotification');
+            const toastCard = document.getElementById('toastCard');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastMsg = document.getElementById('toastMessage');
+
+            toastMsg.textContent = message;
+            if (isError) {
+                toastCard.className = 'bg-rose-950 text-white px-5 py-4 rounded-2xl shadow-2xl border border-rose-500/50 flex items-center gap-3';
+                toastIcon.className = 'fa-solid fa-circle-exclamation text-rose-400 text-xl shrink-0';
+            } else {
+                toastCard.className = 'bg-emerald-950 text-white px-5 py-4 rounded-2xl shadow-2xl border border-amber-400/40 flex items-center gap-3';
+                toastIcon.className = 'fa-solid fa-circle-check text-amber-400 text-xl shrink-0';
+            }
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 4000);
+        }
+
+        function updateRoleUI() {
+            superAdminPanel.classList.add('hidden');
+            teacherControlBar.classList.add('hidden');
+
+            if (currentRole === 'super_admin') {
+                roleBadge.classList.remove('hidden');
+                roleBadge.classList.add('inline-flex');
+                roleBadgeText.textContent = 'المسؤولة العامة';
+                authBtnLabel.textContent = 'لوحة الإدارة مفعّلة';
+                superAdminPanel.classList.remove('hidden');
+                loadAllTeachersForAdmin();
+            } else if (currentRole === 'teacher') {
+                roleBadge.classList.remove('hidden');
+                roleBadge.classList.add('inline-flex');
+                roleBadgeText.textContent = 'المعلمة (صاحبة الرابط)';
+                authBtnLabel.textContent = 'وضع إشراف المعلمة';
+                teacherControlBar.classList.remove('hidden');
+            } else {
+                roleBadge.classList.add('hidden');
+                roleBadge.classList.remove('inline-flex');
+                authBtnLabel.textContent = 'دخول المعلمة / الإدارة';
+            }
+
+            updateSubmissionAvailabilityUI();
+            renderContributions();
+        }
+
+        function updateSubmissionAvailabilityUI() {
+            const isOpen = siteConfig.isOpen !== false;
+
+            if (isOpen) {
+                toggleSubmissionsBtn.className = 'flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer bg-amber-500 text-emerald-950 hover:bg-amber-400';
+                toggleSubmissionsIcon.className = 'fa-solid fa-lock';
+                toggleSubmissionsText.textContent = 'إيقاف استقبال المشاركات';
+            } else {
+                toggleSubmissionsBtn.className = 'flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer bg-emerald-500 text-emerald-950 hover:bg-emerald-400';
+                toggleSubmissionsIcon.className = 'fa-solid fa-lock-open';
+                toggleSubmissionsText.textContent = 'إعادة فتح استقبال المشاركات';
+            }
+
+            if (!isOpen && currentRole === 'student') {
+                submissionFormSection.classList.add('hidden');
+                submissionsClosedBanner.classList.remove('hidden');
+            } else {
+                submissionFormSection.classList.remove('hidden');
+                submissionsClosedBanner.classList.add('hidden');
+            }
+        }
+
+        async function initAuthAndDatabase() {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (error) {
+                console.error("خطأ في المصادقة:", error);
+                showToast("حدث خطأ أثناء الاتصال بالخادم، يرجى تحديث الصفحة.", true);
+            }
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentUser = user;
+                await ensureSiteConfigExists();
+                listenToSiteConfig();
+                listenToSiteContributions();
+            }
+        });
+
+        async function ensureSiteConfigExists() {
+            if (!currentUser) return;
+            const siteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'teacher_sites', siteId);
+            try {
+                const snap = await getDoc(siteDocRef);
+                if (!snap.exists() && siteId === 'default') {
+                    await setDoc(siteDocRef, {
+                        siteId: 'default',
+                        schoolName: 'مدرسة اللغة العربية النموذجية',
+                        teacherName: 'معلمة اللغة العربية',
+                        principalName: 'مديرة المدرسة',
+                        teacherPin: '1234',
+                        isOpen: true,
+                        createdAtMillis: Date.now()
+                    });
+                }
+            } catch (err) {
+                console.error("خطأ في تهيئة إعدادات الموقع:", err);
+            }
+        }
+
+        function listenToSiteConfig() {
+            if (!currentUser) return;
+            const siteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'teacher_sites', siteId);
+
+            onSnapshot(siteDocRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    siteConfig = docSnap.data();
+                    displaySchoolName.textContent = siteConfig.schoolName || 'مدرسة اللغة العربية';
+                    displayTeacherName.textContent = siteConfig.teacherName || 'معلمة اللغة العربية';
+                    displayPrincipalName.textContent = siteConfig.principalName || 'مديرة المدرسة';
+
+                    if (currentRole === 'teacher' && verifiedTeacherPin !== siteConfig.teacherPin) {
+                        currentRole = 'student';
+                        verifiedTeacherPin = null;
+                    }
+                    updateRoleUI();
+                } else if (siteId !== 'default') {
+                    showToast('عذراً، رابط المعلمة المطلوب غير موجود أو تم حذفه.', true);
+                }
+            }, (error) => {
+                console.error("خطأ في قراءة إعدادات الموقع:", error);
+            });
+        }
+
+        function listenToSiteContributions() {
+            if (!currentUser) return;
+            const siteCollectionName = `contributions_${siteId}`;
+            const contributionsRef = collection(db, 'artifacts', appId, 'public', 'data', siteCollectionName);
+
+            onSnapshot(contributionsRef, (snapshot) => {
+                const items = [];
+                snapshot.forEach((docItem) => {
+                    items.push({ id: docItem.id, ...docItem.data() });
+                });
+
+                items.sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
+                allContributions = items;
+                loadingState.classList.add('hidden');
+                renderContributions();
+            }, (error) => {
+                console.error("خطأ في جلب المشاركات:", error);
+                loadingState.classList.add('hidden');
+                showToast("تعذّر تحميل المشاركات حالياً.", true);
+            });
+        }
+
+        const authModal = document.getElementById('authModal');
+        const openAuthModalBtn = document.getElementById('openAuthModalBtn');
+        const closeAuthModal = document.getElementById('closeAuthModal');
+        const tabTeacherLogin = document.getElementById('tabTeacherLogin');
+        const tabAdminLogin = document.getElementById('tabAdminLogin');
+        const teacherLoginForm = document.getElementById('teacherLoginForm');
+        const adminLoginForm = document.getElementById('adminLoginForm');
+
+        openAuthModalBtn.addEventListener('click', () => {
+            authModal.classList.remove('hidden');
+            authModal.classList.add('flex');
+        });
+
+        closeAuthModal.addEventListener('click', () => {
+            authModal.classList.add('hidden');
+            authModal.classList.remove('flex');
+        });
+
+        tabTeacherLogin.addEventListener('click', () => {
+            tabTeacherLogin.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-900 text-white transition-all cursor-pointer';
+            tabAdminLogin.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-emerald-950 transition-all cursor-pointer';
+            teacherLoginForm.classList.remove('hidden');
+            adminLoginForm.classList.add('hidden');
+        });
+
+        tabAdminLogin.addEventListener('click', () => {
+            tabAdminLogin.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-amber-400 transition-all cursor-pointer';
+            tabTeacherLogin.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-emerald-950 transition-all cursor-pointer';
+            adminLoginForm.classList.remove('hidden');
+            teacherLoginForm.classList.add('hidden');
+        });
+
+        teacherLoginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser) return;
+
+            const enteredPin = document.getElementById('teacherPinInput').value.trim();
+            const verifyBtn = document.getElementById('verifyTeacherBtn');
+            verifyBtn.disabled = true;
+            verifyBtn.textContent = 'جاري التحقق من قاعدة البيانات...';
+
+            try {
+                const siteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'teacher_sites', siteId);
+                const snap = await getDoc(siteDocRef);
+
+                if (snap.exists() && snap.data().teacherPin === enteredPin) {
+                    currentRole = 'teacher';
+                    verifiedTeacherPin = enteredPin;
+                    document.getElementById('teacherPinInput').value = '';
+                    authModal.classList.add('hidden');
+                    authModal.classList.remove('flex');
+                    updateRoleUI();
+                    showToast(`أهلاً بكِ أستاذة ${snap.data().teacherName}، تم تفعيل صلاحيات الإشراف.`);
+                } else {
+                    showToast('رمز المعلمة غير صحيح لهذا الرابط! لا يمكنكِ الوصول للوحة تحكم معلمة أخرى.', true);
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('حدث خطأ أثناء التحقق من الصلاحيات.', true);
+            } finally {
+                verifyBtn.disabled = false;
+                verifyBtn.textContent = 'تحقق ودخول لوحة المعلمة';
+            }
+        });
+
+        adminLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const enteredAdminPin = document.getElementById('adminPinInput').value.trim();
+
+            if (enteredAdminPin === MASTER_ADMIN_PIN) {
+                currentRole = 'super_admin';
+                verifiedTeacherPin = null;
+                document.getElementById('adminPinInput').value = '';
+                authModal.classList.add('hidden');
+                authModal.classList.remove('flex');
+                updateRoleUI();
+                showToast('مرحباً بكِ في لوحة تحكم المسؤولة العامة.');
+            } else {
+                showToast('رمز المسؤولة العامة غير صحيح!', true);
+            }
+        });
+
+        document.getElementById('teacherLogoutBtn').addEventListener('click', () => {
+            currentRole = 'student';
+            verifiedTeacherPin = null;
+            updateRoleUI();
+            showToast('تم الخروج من وضع إشراف المعلمة.');
+        });
+
+        document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+            currentRole = 'student';
+            updateRoleUI();
+            showToast('تم الخروج من لوحة المسؤولة العامة.');
+        });
+
+        toggleSubmissionsBtn.addEventListener('click', async () => {
+            if (!currentUser) return;
+            if (currentRole !== 'teacher' && currentRole !== 'super_admin') {
+                showToast('صلاحية مرفوضة: هذا الإجراء متاح للمعلمة صاحبة الرابط فقط.', true);
+                return;
+            }
+
+            try {
+                const siteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'teacher_sites', siteId);
+                const snap = await getDoc(siteDocRef);
+                
+                if (!snap.exists()) return;
+                if (currentRole === 'teacher' && snap.data().teacherPin !== verifiedTeacherPin) {
+                    showToast('فشل التحقق من هوية المعلمة صاحبة الرابط.', true);
+                    return;
+                }
+
+                const newStatus = !(snap.data().isOpen !== false);
+                await updateDoc(siteDocRef, {
+                    isOpen: newStatus,
+                    updatedAtMillis: Date.now()
+                });
+
+                showToast(newStatus ? 'تم إعادة فتح استقبال مشاركات الطالبات.' : 'تم إيقاف استقبال المشاركات بنجاح.');
+            } catch (err) {
+                console.error(err);
+                showToast('تعذّر تحديث حالة استقبال المشاركات.', true);
+            }
+        });
+
+        const deleteConfirmModal = document.getElementById('deleteConfirmModal');
+        const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+        const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+
+        window.requestDeleteContribution = function(docId) {
+            if (currentRole !== 'teacher' && currentRole !== 'super_admin') {
+                showToast('عذراً، الطالبات لا يملكن صلاحية حذف المشاركات.', true);
+                return;
+            }
+            pendingDeleteId = docId;
+            deleteConfirmModal.classList.remove('hidden');
+            deleteConfirmModal.classList.add('flex');
+        };
+
+        cancelDeleteBtn.addEventListener('click', () => {
+            pendingDeleteId = null;
+            deleteConfirmModal.classList.add('hidden');
+            deleteConfirmModal.classList.remove('flex');
+        });
+
+        confirmDeleteBtn.addEventListener('click', async () => {
+            if (!pendingDeleteId || !currentUser) return;
+            if (currentRole !== 'teacher' && currentRole !== 'super_admin') return;
+
+            confirmDeleteBtn.disabled = true;
+            confirmDeleteBtn.textContent = 'جاري الحذف...';
+
+            try {
+                const siteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'teacher_sites', siteId);
+                const snap = await getDoc(siteDocRef);
+                if (currentRole === 'teacher' && (!snap.exists() || snap.data().teacherPin !== verifiedTeacherPin)) {
+                    showToast('غير مصرح لكِ بالحذف في هذا الرابط.', true);
+                    return;
+                }
+
+                const siteCollectionName = `contributions_${siteId}`;
+                const targetDocRef = doc(db, 'artifacts', appId, 'public', 'data', siteCollectionName, pendingDeleteId);
+                await deleteDoc(targetDocRef);
+
+                showToast('تم حذف المشاركة من قاعدة البيانات بنجاح.');
+            } catch (err) {
+                console.error(err);
+                showToast('حدث خطأ أثناء حذف المشاركة.', true);
+            } finally {
+                confirmDeleteBtn.disabled = false;
+                confirmDeleteBtn.textContent = 'نعم، احذف المشاركة';
+                pendingDeleteId = null;
+                deleteConfirmModal.classList.add('hidden');
+                deleteConfirmModal.classList.remove('flex');
+            }
+        });
+
+        window.downloadMediaFile = function(dataUrl, participantName, type) {
+            if (currentRole !== 'teacher' && currentRole !== 'super_admin') return;
+            const extMap = { image: 'jpg', video: 'mp4', audio: 'webm' };
+            const ext = extMap[type] || 'file';
+            const cleanName = (participantName || 'مشاركة').replace(/\s+/g, '_');
+            const link = document.createElement('a');
+            link.href = dataUrl;
+            link.download = `مشاركة_${cleanName}.${ext}`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('بدأ تحميل الملف إلى جهازكِ.');
+        };
+
+        const createTeacherForm = document.getElementById('createTeacherForm');
+        const teachersList = document.getElementById('teachersList');
+        const teachersCount = document.getElementById('teachersCount');
+
+        createTeacherForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (currentRole !== 'super_admin' || !currentUser) return;
+
+            const schoolName = document.getElementById('newSchoolName').value.trim();
+            const teacherName = document.getElementById('newTeacherName').value.trim();
+            const principalName = document.getElementById('newPrincipalName').value.trim();
+            const teacherPin = document.getElementById('newTeacherPin').value.trim();
+
+            const createBtn = document.getElementById('createTeacherBtn');
+            createBtn.disabled = true;
+
+            try {
+                const newSiteId = 't_' + Math.random().toString(36).substring(2, 9);
+                const newSiteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'teacher_sites', newSiteId);
+
+                await setDoc(newSiteDocRef, {
+                    siteId: newSiteId,
+                    schoolName,
+                    teacherName,
+                    principalName,
+                    teacherPin,
+                    isOpen: true,
+                    createdAtMillis: Date.now()
+                });
+
+                createTeacherForm.reset();
+                showToast(`تم إنشاء رابط مستقل خاص بالمعلمة (${teacherName}) بنجاح!`);
+            } catch (err) {
+                console.error(err);
+                showToast('حدث خطأ أثناء إنشاء رابط المعلمة.', true);
+            } finally {
+                createBtn.disabled = false;
+            }
+        });
+
+        function loadAllTeachersForAdmin() {
+            if (currentRole !== 'super_admin' || !currentUser) return;
+            const sitesRef = collection(db, 'artifacts', appId, 'public', 'data', 'teacher_sites');
+
+            onSnapshot(sitesRef, (snapshot) => {
+                if (currentRole !== 'super_admin') return;
+                const sites = [];
+                snapshot.forEach(d => sites.push(d.data()));
+                sites.sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
+
+                teachersCount.textContent = sites.length;
+                teachersList.innerHTML = '';
+
+                const baseUrl = window.location.origin + window.location.pathname;
+
+                sites.forEach(site => {
+                    const fullTeacherUrl = `${baseUrl}?site=${site.siteId}`;
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'p-4 rounded-2xl bg-slate-800 border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                    itemDiv.innerHTML = `
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-amber-300 text-sm">${escapeHTML(site.teacherName)}</span>
+                                <span class="text-xs px-2 py-0.5 rounded-full bg-slate-700 text-slate-300">${escapeHTML(site.schoolName)}</span>
+                            </div>
+                            <div class="text-xs text-slate-400">
+                                المديرة: ${escapeHTML(site.principalName)} • رمز المعلمة: <span class="font-mono text-emerald-400 font-bold">${escapeHTML(site.teacherPin)}</span>
+                            </div>
+                            <div class="text-[11px] font-mono text-slate-300 bg-slate-900 px-2.5 py-1 rounded-lg truncate max-w-md" dir="ltr">
+                                ${fullTeacherUrl}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="copySpecificLink('${fullTeacherUrl}')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">
+                                <i class="fa-solid fa-copy ml-1"></i> نسخ الرابط
+                            </button>
+                            <a href="${fullTeacherUrl}" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">
+                                فتح الموقع
+                            </a>
+                        </div>
+                    `;
+                    teachersList.appendChild(itemDiv);
+                });
+            }, (err) => {
+                console.error(err);
+            });
+        }
+
+        window.copySpecificLink = function(url) {
+            const tempInput = document.createElement('input');
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('تم نسخ رابط المعلمة المستقل بنجاح!');
+        };
+
+        messageTextInput.addEventListener('input', () => {
+            charCount.textContent = `${messageTextInput.value.length} / 1000`;
+        });
+
+        typeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                typeBtns.forEach(b => {
+                    b.classList.remove('active', 'border-emerald-800', 'bg-emerald-900', 'text-white');
+                    b.classList.add('border-sand-200', 'bg-sand-50', 'text-slate-700');
+                });
+                btn.classList.add('active', 'border-emerald-800', 'bg-emerald-900', 'text-white');
+                btn.classList.remove('border-sand-200', 'bg-sand-50', 'text-slate-700');
+
+                selectedType = btn.dataset.type;
+                resetMediaStates();
+
+                imageInputContainer.classList.add('hidden');
+                videoInputContainer.classList.add('hidden');
+                audioInputContainer.classList.add('hidden');
+
+                if (selectedType === 'text') {
+                    messageTextLabel.innerHTML = 'رسالتكِ إلى اللغة العربية <span class="text-rose-600">*</span>';
+                    messageTextInput.placeholder = 'اكتبي هنا عبارة حب، بيتاً شعرياً، أو خاطرة تعبّر عن اعتزازكِ بلغتنا العربية...';
+                } else {
+                    messageTextLabel.innerHTML = 'تعليق أو وصف مرفق (اختياري)';
+                    messageTextInput.placeholder = 'أضيفي تعليقاً جميلاً يرافق مشاركتكِ...';
+                    if (selectedType === 'image') imageInputContainer.classList.remove('hidden');
+                    if (selectedType === 'video') videoInputContainer.classList.remove('hidden');
+                    if (selectedType === 'audio') audioInputContainer.classList.remove('hidden');
+                }
+            });
+        });
+
+        function resetMediaStates() {
+            preparedMediaData = null;
+            imageFileInput.value = '';
+            imagePreviewBox.classList.add('hidden');
+            imagePreview.src = '';
+            videoFileInput.value = '';
+            videoPreviewBox.classList.add('hidden');
+            videoPreview.src = '';
+            audioFileInput.value = '';
+            audioPreviewBox.classList.add('hidden');
+            audioPreview.src = '';
+            stopRecordingIfActive();
+        }
+
+        imageFileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const MAX_SIZE = 900;
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > height && width > MAX_SIZE) {
+                        height *= MAX_SIZE / width;
+                        width = MAX_SIZE;
+                    } else if (height > MAX_SIZE) {
+                        width *= MAX_SIZE / height;
+                        height = MAX_SIZE;
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+                    const compressed = canvas.toDataURL('image/jpeg', 0.72);
+                    if (compressed.length > 950000) {
+                        showToast('حجم الصورة كبير جداً، يرجى اختيار صورة أصغر.', true);
+                        return;
+                    }
+                    preparedMediaData = compressed;
+                    imagePreview.src = compressed;
+                    imagePreviewBox.classList.remove('hidden');
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        removeImageBtn.addEventListener('click', () => {
+            preparedMediaData = null;
+            imageFileInput.value = '';
+            imagePreviewBox.classList.add('hidden');
+        });
+
+        videoFileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.size > 750 * 1024) {
+                showToast('يرجى اختيار مقطع فيديو خفيف (أقل من 750 كيلوبايت) لضمان حفظه وعرضه لجميع الزائرات.', true);
+                videoFileInput.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                preparedMediaData = event.target.result;
+                videoPreview.src = preparedMediaData;
+                videoPreviewBox.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        removeVideoBtn.addEventListener('click', () => {
+            preparedMediaData = null;
+            videoFileInput.value = '';
+            videoPreviewBox.classList.add('hidden');
+        });
+
+        startRecordBtn.addEventListener('click', async () => {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioChunks = [];
+                const options = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') 
+                    ? { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 32000 }
+                    : { audioBitsPerSecond: 32000 };
+                mediaRecorder = new MediaRecorder(stream, options);
+                mediaRecorder.ondataavailable = (ev) => { if (ev.data.size > 0) audioChunks.push(ev.data); };
+                mediaRecorder.onstop = () => {
+                    const audioBlob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+                    stream.getTracks().forEach(t => t.stop());
+                    if (audioBlob.size > 850 * 1024) {
+                        showToast('التسجيل الصوتي طويل جداً، يرجى التسجيل لمدة أقصر.', true);
+                        return;
+                    }
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        preparedMediaData = e.target.result;
+                        audioPreview.src = preparedMediaData;
+                        audioPreviewBox.classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(audioBlob);
+                };
+                mediaRecorder.start();
+                startRecordBtn.classList.add('hidden');
+                stopRecordBtn.classList.remove('hidden');
+                recordSeconds = 0;
+                recordTimer.textContent = '00:00';
+                recordInterval = setInterval(() => {
+                    recordSeconds++;
+                    const mins = String(Math.floor(recordSeconds / 60)).padStart(2, '0');
+                    const secs = String(recordSeconds % 60).padStart(2, '0');
+                    recordTimer.textContent = `${mins}:${secs}`;
+                    if (recordSeconds >= 60) stopRecordingIfActive();
+                }, 1000);
+            } catch {
+                showToast('تعذّر الوصول إلى الميكروفون. يمكنكِ رفع ملف صوتي جاهز بدلاً من ذلك.', true);
+            }
+        });
+
+        function stopRecordingIfActive() {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+            if (recordInterval) { clearInterval(recordInterval); recordInterval = null; }
+            startRecordBtn.classList.remove('hidden');
+            stopRecordBtn.classList.add('hidden');
+        }
+
+        stopRecordBtn.addEventListener('click', stopRecordingIfActive);
+
+        audioFileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.size > 800 * 1024) {
+                showToast('حجم الملف الصوتي كبير، يرجى اختيار ملف أقل من 800 كيلوبايت.', true);
+                audioFileInput.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                preparedMediaData = event.target.result;
+                audioPreview.src = preparedMediaData;
+                audioPreviewBox.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        removeAudioBtn.addEventListener('click', () => {
+            preparedMediaData = null;
+            audioFileInput.value = '';
+            audioPreviewBox.classList.add('hidden');
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser) {
+                showToast('جاري تهيئة الاتصال، يرجى الانتظار ثوانٍ ثم المحاولة.', true);
+                return;
+            }
+
+            const name = participantNameInput.value.trim();
+            const text = messageTextInput.value.trim();
+
+            if (!name) {
+                showToast('يرجى كتابة اسم الطالبة أولاً.', true);
+                participantNameInput.focus();
+                return;
+            }
+            if (selectedType === 'text' && !text) {
+                showToast('يرجى كتابة رسالتكِ إلى اللغة العربية.', true);
+                messageTextInput.focus();
+                return;
+            }
+            if (selectedType !== 'text' && !preparedMediaData) {
+                const typeNames = { image: 'صورة', video: 'فيديو', audio: 'تسجيل صوتي' };
+                showToast(`يرجى إرفاق ${typeNames[selectedType]} قبل الإرسال.`, true);
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+            submitBtnText.textContent = 'جاري التحقق والحفظ...';
+
+            try {
+                const siteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'teacher_sites', siteId);
+                const siteSnap = await getDoc(siteDocRef);
+                if (siteSnap.exists() && siteSnap.data().isOpen === false && currentRole === 'student') {
+                    showToast('عذراً، أوقفت المعلمة استقبال المشاركات الجديدة حالياً.', true);
+                    updateSubmissionAvailabilityUI();
+                    return;
+                }
+
+                const siteCollectionName = `contributions_${siteId}`;
+                const contributionsRef = collection(db, 'artifacts', appId, 'public', 'data', siteCollectionName);
+                
+                await addDoc(contributionsRef, {
+                    siteId: siteId,
+                    name: name,
+                    type: selectedType,
+                    text: text,
+                    mediaUrl: preparedMediaData || null,
+                    createdAt: serverTimestamp(),
+                    createdAtMillis: Date.now(),
+                    authorId: currentUser.uid
+                });
+
+                messageTextInput.value = '';
+                charCount.textContent = '0 / 1000';
+                resetMediaStates();
+                showToast('تم إرسال مشاركتكِ بنجاح! أصبحت ظاهرة الآن لجميع الطالبات.');
+            } catch (error) {
+                console.error("خطأ أثناء الحفظ:", error);
+                showToast('حدث خطأ أثناء حفظ المشاركة. تأكدي من أن حجم الملف المرفق مناسب.', true);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                submitBtnText.textContent = 'إرسال المشاركة ونشرها للجميع';
+            }
+        });
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-emerald-900', 'text-white');
+                    b.classList.add('bg-white', 'text-slate-600', 'border', 'border-sand-200');
+                });
+                btn.classList.add('active', 'bg-emerald-900', 'text-white');
+                btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-sand-200');
+
+                currentFilter = btn.dataset.filter;
+                renderContributions();
+            });
+        });
+
+        function formatArabicDate(millis) {
+            if (!millis) return 'الآن';
+            try {
+                return new Intl.DateTimeFormat('ar-SA', {
+                    month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+                }).format(new Date(millis));
+            } catch {
+                return '';
+            }
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function renderContributions() {
+            const filtered = currentFilter === 'all' 
+                ? allContributions 
+                : allContributions.filter(item => item.type === currentFilter);
+
+            contributionsCount.textContent = filtered.length;
+            contributionsGrid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            const isModerator = (currentRole === 'teacher' || currentRole === 'super_admin');
+
+            filtered.forEach(item => {
+                const card = document.createElement('article');
+                card.className = 'bg-white rounded-3xl p-5 sm:p-6 shadow-md hover:shadow-lg border border-sand-200/90 flex flex-col justify-between transition-all duration-200';
+
+                const typeBadges = {
+                    text: { label: 'رسالة خطية', icon: 'fa-quote-right', color: 'bg-amber-100 text-amber-800' },
+                    image: { label: 'صورة ولوحة', icon: 'fa-image', color: 'bg-emerald-100 text-emerald-800' },
+                    video: { label: 'مقطع مرئي', icon: 'fa-video', color: 'bg-teal-100 text-teal-800' },
+                    audio: { label: 'بوح صوتي', icon: 'fa-microphone', color: 'bg-sky-100 text-sky-800' }
+                };
+
+                const badge = typeBadges[item.type] || typeBadges.text;
+                const firstLetter = item.name ? item.name.trim().charAt(0) : 'ع';
+
+                let mediaHtml = '';
+                if (item.type === 'image' && item.mediaUrl) {
+                    mediaHtml = `
+                        <div class="my-3 rounded-2xl overflow-hidden bg-sand-100 border border-sand-200 flex items-center justify-center">
+                            <img src="${item.mediaUrl}" alt="مشاركة ${escapeHTML(item.name)}" loading="lazy" class="w-full max-h-80 object-contain">
+                        </div>
+                    `;
+                } else if (item.type === 'video' && item.mediaUrl) {
+                    mediaHtml = `
+                        <div class="my-3 rounded-2xl overflow-hidden bg-black border border-sand-200">
+                            <video src="${item.mediaUrl}" controls preload="metadata" class="w-full max-h-72"></video>
+                        </div>
+                    `;
+                } else if (item.type === 'audio' && item.mediaUrl) {
+                    mediaHtml = `
+                        <div class="my-3 p-3 rounded-2xl bg-gradient-to-l from-emerald-50 to-amber-50 border border-emerald-200/70">
+                            <audio src="${item.mediaUrl}" controls class="w-full h-10"></audio>
+                        </div>
+                    `;
+                }
+
+                const textHtml = item.text 
+                    ? `<p class="font-serif text-lg sm:text-xl text-slate-800 leading-relaxed whitespace-pre-line my-2">${escapeHTML(item.text)}</p>` 
+                    : '';
+
+                let moderatorActionsHtml = '';
+                if (isModerator) {
+                    const downloadBtn = (item.mediaUrl && item.type !== 'text')
+                        ? `<button type="button" onclick="downloadMediaFile('${item.mediaUrl}', '${escapeHTML(item.name)}', '${item.type}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition-all cursor-pointer">
+                            <i class="fa-solid fa-download"></i>
+                            <span>تحميل الملف</span>
+                           </button>`
+                        : '';
+
+                    const deleteBtn = `
+                        <button type="button" onclick="requestDeleteContribution('${item.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition-all cursor-pointer">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>حذف</span>
+                        </button>
+                    `;
+
+                    moderatorActionsHtml = `
+                        <div class="flex items-center gap-2">
+                            ${downloadBtn}
+                            ${deleteBtn}
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-sand-100">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-900 to-teal-800 text-amber-300 font-bold flex items-center justify-center text-lg shrink-0 shadow-sm">
+                                    ${escapeHTML(firstLetter)}
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="font-bold text-emerald-950 text-base truncate">${escapeHTML(item.name)}</h3>
+                                    <span class="text-xs text-slate-400 block">${formatArabicDate(item.createdAtMillis)}</span>
+                                </div>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold shrink-0 ${badge.color}">
+                                <i class="fa-solid ${badge.icon}"></i>
+                                <span>${badge.label}</span>
+                            </span>
+                        </div>
+                        ${mediaHtml}
+                        ${textHtml}
+                    </div>
+                    <div class="pt-3 mt-2 border-t border-sand-100/80 flex items-center justify-between">
+                        ${moderatorActionsHtml}
+                        <span class="text-amber-500/60 text-xs mr-auto">
+                            <i class="fa-solid fa-feather-pointed"></i>
+                        </span>
+                    </div>
+                `;
+
+                contributionsGrid.appendChild(card);
+            });
+        }
+
+        const shareSiteBtn = document.getElementById('shareSiteBtn');
+        const shareModal = document.getElementById('shareModal');
+        const closeShareModal = document.getElementById('closeShareModal');
+        const shareUrlInput = document.getElementById('shareUrlInput');
+        const copyUrlBtn = document.getElementById('copyUrlBtn');
+
+        shareSiteBtn.addEventListener('click', () => {
+            const currentUrl = window.location.href;
+            shareUrlInput.value = currentUrl;
+            if (navigator.share) {
+                navigator.share({
+                    title: `رسالة إلى لغتي العربية - ${siteConfig.schoolName}`,
+                    text: 'شاركينا رسالتكِ وصوتكِ احتفاءً باليوم العالمي للغة العربية',
+                    url: currentUrl
+                }).catch(() => {
+                    shareModal.classList.remove('hidden');
+                    shareModal.classList.add('flex');
+                });
+            } else {
+                shareModal.classList.remove('hidden');
+                shareModal.classList.add('flex');
+            }
+        });
+
+        closeShareModal.addEventListener('click', () => {
+            shareModal.classList.add('hidden');
+            shareModal.classList.remove('flex');
+        });
+
+        copyUrlBtn.addEventListener('click', () => {
+            shareUrlInput.select();
+            shareUrlInput.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            showToast('تم نسخ رابط الموقع بنجاح! يمكنكِ مشاركته مع الطالبات الآن.');
+            shareModal.classList.add('hidden');
+            shareModal.classList.remove('flex');
+        });
+
+        initAuthAndDatabase();
+    </script>
+</body>
+</html>
