@@ -99,7 +99,7 @@
             <div class="inline-block mb-3 px-4 py-1 rounded-full bg-emerald-800/80 border border-emerald-600/50 text-emerald-200 text-xs sm:text-sm">
                 بوحٌ ووفاءٌ للغة الضاد
             </div>
-            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-l from-amber-200 via-amber-400 to-yellow-200 leading-tight mb-4 drop-shadow-sm">
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-l from-amber-200 via-amber-400 to-yellow-200 leading-tight pb-2 mb-4 drop-shadow-sm">
                 رسالة إلى لغتي العربية
             </h1>
             <p class="font-serif text-lg sm:text-xl md:text-2xl text-emerald-100/90 max-w-2xl mx-auto leading-relaxed mb-5">
@@ -836,6 +836,7 @@
 
         const urlParams = new URLSearchParams(window.location.search);
         const siteId = (urlParams.get('site') || 'default').replace(/[^a-zA-Z0-9_-]/g, '');
+        const SITE_CACHE_KEY = `site_config_cache_${siteId}`;
 
         const MASTER_ADMIN_PIN = 'admin2026';
 
@@ -962,6 +963,72 @@
             }
         };
 
+        function buildTeacherShareUrl(baseUrl, site) {
+            const params = new URLSearchParams();
+            params.set('site', site.siteId || siteId);
+            if (site.schoolName) params.set('sc', site.schoolName);
+            if (site.teacherLabel) params.set('tl', site.teacherLabel);
+            if (site.teacherName) params.set('tn', site.teacherName);
+            if (site.principalName) params.set('pn', site.principalName);
+            return `${baseUrl}?${params.toString()}`;
+        }
+
+        function applySiteConfigToUI(data) {
+            if (!data) return;
+            const rawLabel = (data.teacherLabel || 'إشراف المعلمة').replace(/:+$/, '').trim();
+            displaySchoolName.textContent = data.schoolName || 'مدرسة اللغة العربية';
+            displayTeacherLabel.textContent = `${rawLabel}:`;
+            displayTeacherName.textContent = data.teacherName || 'معلمة اللغة العربية';
+            displayPrincipalName.textContent = data.principalName || 'مديرة المدرسة';
+
+            if (data.schoolLogoUrl !== undefined) {
+                updateSchoolLogoUI(data.schoolLogoUrl || '');
+            }
+
+            const standardLabels = ['إشراف المعلمة', 'إشراف المعلمات', 'المعلمة', 'المعلمات'];
+            if (standardLabels.includes(rawLabel)) {
+                editTeacherLabelSelect.value = rawLabel;
+                editCustomTeacherLabel.classList.add('hidden');
+                editCustomTeacherLabel.value = '';
+            } else {
+                editTeacherLabelSelect.value = 'custom';
+                editCustomTeacherLabel.classList.remove('hidden');
+                editCustomTeacherLabel.value = rawLabel;
+            }
+            editTeacherNameInput.value = data.teacherName || '';
+        }
+
+        // عرض فوري (في 0 ثانية) من بيانات الرابط أو الكاش المحلي قبل انتظار قاعدة البيانات
+        (function hydrateInstantSiteConfig() {
+            let instantConfig = null;
+            try {
+                const cached = localStorage.getItem(SITE_CACHE_KEY);
+                if (cached) {
+                    instantConfig = JSON.parse(cached);
+                }
+            } catch {}
+
+            const urlSchool = urlParams.get('sc');
+            const urlLabel = urlParams.get('tl');
+            const urlTeacher = urlParams.get('tn');
+            const urlPrincipal = urlParams.get('pn');
+
+            if (urlSchool || urlLabel || urlTeacher || urlPrincipal) {
+                instantConfig = {
+                    ...(instantConfig || {}),
+                    ...(urlSchool ? { schoolName: urlSchool } : {}),
+                    ...(urlLabel ? { teacherLabel: urlLabel } : {}),
+                    ...(urlTeacher ? { teacherName: urlTeacher } : {}),
+                    ...(urlPrincipal ? { principalName: urlPrincipal } : {})
+                };
+            }
+
+            if (instantConfig) {
+                siteConfig = { ...siteConfig, ...instantConfig };
+                applySiteConfigToUI(siteConfig);
+            }
+        })();
+
         function showToast(message, isError = false) {
             const toast = document.getElementById('toastNotification');
             const toastCard = document.getElementById('toastCard');
@@ -1059,6 +1126,10 @@
         }
 
         async function initAuthAndDatabase() {
+            // بدء جلب البيانات فوراً دون انتظار تسجيل الدخول المجهول
+            listenToSiteConfig();
+            listenToSiteContributions();
+
             try {
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                     await signInWithCustomToken(auth, __initial_auth_token);
@@ -1067,16 +1138,15 @@
                 }
             } catch (error) {
                 console.error("خطأ في المصادقة:", error);
-                showToast("حدث خطأ أثناء الاتصال بالخادم، يرجى تحديث الصفحة.", true);
             }
         }
 
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 currentUser = user;
-                await ensureSiteConfigExists();
-                listenToSiteConfig();
-                listenToSiteContributions();
+                if (siteId === 'default') {
+                    await ensureSiteConfigExists();
+                }
             }
         });
 
@@ -1116,33 +1186,23 @@
         }
 
         function listenToSiteConfig() {
-            if (!currentUser) return;
             const siteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'teacher_sites', siteId);
 
             onSnapshot(siteDocRef, (docSnap) => {
                 if (docSnap.exists()) {
                     siteConfig = docSnap.data();
-                    const rawLabel = (siteConfig.teacherLabel || 'إشراف المعلمة').replace(/:+$/, '').trim();
-                    displaySchoolName.textContent = siteConfig.schoolName || 'مدرسة اللغة العربية';
-                    displayTeacherLabel.textContent = `${rawLabel}:`;
-                    displayTeacherName.textContent = siteConfig.teacherName || 'معلمة اللغة العربية';
-                    displayPrincipalName.textContent = siteConfig.principalName || 'مديرة المدرسة';
+                    applySiteConfigToUI(siteConfig);
 
-                    // تحديث عرض الشعار الخاص بهذا الرابط فقط (يختفي تلقائياً إذا لم يُضف)
-                    updateSchoolLogoUI(siteConfig.schoolLogoUrl || '');
-
-                    // مزامنة حقول التعديل في لوحة المعلمة
-                    const standardLabels = ['إشراف المعلمة', 'إشراف المعلمات', 'المعلمة', 'المعلمات'];
-                    if (standardLabels.includes(rawLabel)) {
-                        editTeacherLabelSelect.value = rawLabel;
-                        editCustomTeacherLabel.classList.add('hidden');
-                        editCustomTeacherLabel.value = '';
-                    } else {
-                        editTeacherLabelSelect.value = 'custom';
-                        editCustomTeacherLabel.classList.remove('hidden');
-                        editCustomTeacherLabel.value = rawLabel;
-                    }
-                    editTeacherNameInput.value = siteConfig.teacherName || '';
+                    try {
+                        localStorage.setItem(SITE_CACHE_KEY, JSON.stringify({
+                            schoolName: siteConfig.schoolName || '',
+                            teacherLabel: siteConfig.teacherLabel || 'إشراف المعلمة',
+                            teacherName: siteConfig.teacherName || '',
+                            principalName: siteConfig.principalName || '',
+                            schoolLogoUrl: siteConfig.schoolLogoUrl || '',
+                            isOpen: siteConfig.isOpen !== false
+                        }));
+                    } catch {}
 
                     if (currentRole === 'teacher' && verifiedTeacherPin !== siteConfig.teacherPin) {
                         currentRole = 'student';
@@ -1158,7 +1218,6 @@
         }
 
         function listenToSiteContributions() {
-            if (!currentUser) return;
             const siteCollectionName = `contributions_${siteId}`;
             const contributionsRef = collection(db, 'artifacts', appId, 'public', 'data', siteCollectionName);
 
@@ -1727,7 +1786,8 @@
                 const baseUrl = window.location.origin + window.location.pathname;
 
                 sites.forEach(site => {
-                    const fullTeacherUrl = `${baseUrl}?site=${site.siteId}`;
+                    const fullTeacherUrl = buildTeacherShareUrl(baseUrl, site);
+                    const safeCopyUrl = fullTeacherUrl.replace(/'/g, "\\'");
                     const itemDiv = document.createElement('div');
                     itemDiv.className = 'p-4 rounded-2xl bg-slate-800 border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
                     itemDiv.innerHTML = `
@@ -1744,7 +1804,7 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
-                            <button type="button" onclick="copySpecificLink('${fullTeacherUrl}')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">
+                            <button type="button" onclick="copySpecificLink('${safeCopyUrl}')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">
                                 <i class="fa-solid fa-copy ml-1"></i> نسخ الرابط
                             </button>
                             <a href="${fullTeacherUrl}" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">
@@ -2221,7 +2281,8 @@
         const copyUrlBtn = document.getElementById('copyUrlBtn');
 
         shareSiteBtn.addEventListener('click', () => {
-            const currentUrl = window.location.href;
+            const baseUrl = window.location.origin + window.location.pathname;
+            const currentUrl = buildTeacherShareUrl(baseUrl, { siteId, ...siteConfig });
             shareUrlInput.value = currentUrl;
             if (navigator.share) {
                 navigator.share({
