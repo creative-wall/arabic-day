@@ -73,10 +73,10 @@
                     <span id="roleBadgeText">مشارك</span>
                 </span>
 
-                <!-- زر دخول المعلمة / الإدارة -->
+                <!-- زر دخول الإشراف / الإدارة -->
                 <button id="openAuthModalBtn" type="button" class="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white font-bold px-3.5 py-2 rounded-full text-xs sm:text-sm border border-white/20 transition-all cursor-pointer">
                     <i class="fa-solid fa-key text-amber-300"></i>
-                    <span id="authBtnLabel">دخول المعلمة / الإدارة</span>
+                    <span id="authBtnLabel">دخول المعلم/ة أو الإدارة</span>
                 </button>
 
                 <!-- زر مشاركة الرابط -->
@@ -89,10 +89,10 @@
 
         <!-- القسم الترحيبي الرئيسي -->
         <div class="relative z-10 max-w-4xl mx-auto px-4 pt-5 pb-12 text-center">
-            <!-- مكان مخصص لعرض شعار المدرسة (يظهر فقط إذا أضافته المسؤولة العامة لهذا الرابط) -->
+            <!-- مكان مخصص لعرض شعار المدرسة (يظهر فقط إذا أضافته الإدارة العامة لهذا الرابط) -->
             <div id="schoolLogoHeroContainer" class="hidden mb-4 justify-center">
                 <div id="schoolLogoFrame" class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-white/10 backdrop-blur-md border-2 border-amber-400/50 shadow-xl flex items-center justify-center overflow-hidden p-1.5 transition-all">
-                    <img id="heroSchoolLogoImg" src="" alt="شعار المدرسة" class="w-full h-full object-contain rounded-2xl bg-white/95 p-1">
+                    <img id="heroSchoolLogoImg" src="" alt="شعار الجهة" class="w-full h-full object-contain rounded-2xl bg-white/95 p-1">
                 </div>
             </div>
 
@@ -106,24 +106,24 @@
                 «إِنَّ الَّذِي مَلَأَ اللُّغَاتِ مَحَاسِنًا ... جَعَلَ الجَمَالَ وَسِرَّهُ فِي الضَّادِ»
             </p>
 
-            <!-- بطاقة بيانات المدرسة والمعلمة والمديرة -->
+            <!-- بطاقة بيانات المدرسة والإشراف والإدارة -->
             <div id="schoolInfoBanner" class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-6 bg-emerald-950/70 backdrop-blur-md border border-amber-400/30 px-5 py-3 rounded-2xl text-xs sm:text-sm text-emerald-100 shadow-lg">
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-school text-amber-400"></i>
-                    <span class="text-emerald-300/80">المدرسة:</span>
-                    <strong id="displaySchoolName" class="text-white">المتوسطة / الثانوية للبنات</strong>
+                    <span id="displaySchoolLabel" class="text-emerald-300/80">المدرسة:</span>
+                    <strong id="displaySchoolName" class="text-white">مدرسة اللغة العربية النموذجية</strong>
                 </div>
                 <span class="hidden sm:inline text-amber-400/40">|</span>
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-chalkboard-user text-amber-400"></i>
-                    <span id="displayTeacherLabel" class="text-emerald-300/80">إشراف المعلمة:</span>
-                    <strong id="displayTeacherName" class="text-white">معلمة اللغة العربية</strong>
+                    <span id="displayTeacherLabel" class="text-emerald-300/80">إشراف:</span>
+                    <strong id="displayTeacherName" class="text-white">معلم/ـة اللغة العربية</strong>
                 </div>
                 <span class="hidden sm:inline text-amber-400/40">|</span>
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-user-tie text-amber-400"></i>
-                    <span class="text-emerald-300/80">مديرة المدرسة:</span>
-                    <strong id="displayPrincipalName" class="text-white">مديرة المدرسة</strong>
+                    <span id="displayPrincipalLabel" class="text-emerald-300/80">إدارة المدرسة:</span>
+                    <strong id="displayPrincipalName" class="text-white">مدير/ـة المدرسة</strong>
                 </div>
             </div>
         </div>
@@ -139,7 +139,7 @@
     <!-- المحتوى الرئيسي -->
     <main class="flex-grow max-w-5xl w-full mx-auto px-4 -mt-4 sm:-mt-6 pb-16 relative z-20">
         
-        <!-- لوحة تحكم المسؤولة العامة -->
+        <!-- لوحة تحكم الإدارة العامة -->
         <section id="superAdminPanel" class="hidden bg-slate-900 text-white rounded-3xl shadow-2xl border-2 border-amber-400 p-5 sm:p-8 mb-8">
             <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-700">
                 <div class="flex items-center gap-3">
@@ -147,8 +147,8 @@
                         <i class="fa-solid fa-crown"></i>
                     </div>
                     <div>
-                        <h2 class="text-xl font-bold text-amber-400">لوحة تحكم المسؤولة العامة</h2>
-                        <p class="text-xs text-slate-300">إنشاء روابط مستقلة معزولة البيانات لكل معلمة والتحكم الكامل</p>
+                        <h2 class="text-xl font-bold text-amber-400">لوحة تحكم الإدارة العامة</h2>
+                        <p class="text-xs text-slate-300">إنشاء روابط مستقلة معزولة البيانات لكل رابط والتحكم الكامل</p>
                     </div>
                 </div>
                 <button type="button" id="adminLogoutBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
@@ -156,13 +156,13 @@
                 </button>
             </div>
 
-            <!-- إدارة شعار المدرسة الدائم (حصرية للمسؤولة العامة فقط - مستقل لكل رابط) -->
+            <!-- إدارة شعار الجهة الدائم (حصرية للإدارة العامة فقط - مستقل لكل رابط) -->
             <div class="bg-slate-800/80 p-5 rounded-2xl border border-amber-400/40 mb-6">
                 <h3 class="text-base font-bold text-amber-300 mb-1 flex items-center gap-2">
                     <i class="fa-solid fa-image"></i>
-                    <span>شعار المدرسة لهذا الرابط المفتوح حالياً (اختياري)</span>
+                    <span>شعار المدرسة / الجهة لهذا الرابط المفتوح حالياً (اختياري)</span>
                 </h3>
-                <p class="text-xs text-slate-300 mb-3">إذا لم ترفعي شعاراً لهذا الرابط، فلن يظهر أي إطار للشعار في الواجهة. يمكنكِ رفعه أو تغييره أو حذفه لكل معلمة بشكل مستقل.</p>
+                <p class="text-xs text-slate-300 mb-3">إذا لم يُرفع شعار لهذا الرابط، فلن يظهر أي إطار للشعار في الواجهة. يمكن رفعه أو تغييره أو حذفه لكل رابط بشكل مستقل.</p>
                 <div class="flex flex-wrap items-center gap-3 bg-slate-900/90 p-3.5 rounded-2xl border border-slate-700">
                     <div class="w-16 h-16 rounded-2xl bg-slate-950 border border-amber-400/50 flex items-center justify-center overflow-hidden shrink-0 p-1">
                         <img id="adminLogoPreviewImg" src="" alt="معاينة الشعار" class="hidden w-full h-full object-contain rounded-xl bg-white p-0.5">
@@ -170,7 +170,7 @@
                     </div>
                     <div class="flex-grow min-w-[180px]">
                         <p id="adminLogoStatusText" class="text-xs font-bold text-white">هذا الرابط بدون شعار حالياً (مخفي من الواجهة)</p>
-                        <p class="text-[11px] text-slate-400 mt-0.5">ارفعيه فقط إذا رغبتِ بإظهار شعار لمدرسة هذا الرابط</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">ارفع الشعار فقط عند الرغبة بإظهاره لهذا الرابط</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
                         <label for="schoolLogoUploadInput" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer transition-all shadow">
@@ -186,47 +186,58 @@
                 </div>
             </div>
 
-            <!-- نموذج إنشاء رابط مستقل لمعلمة -->
+            <!-- نموذج إنشاء رابط مستقل -->
             <form id="createTeacherForm" class="bg-slate-800/80 p-5 rounded-2xl border border-slate-700 space-y-4 mb-6">
                 <h3 class="text-base font-bold text-amber-300 flex items-center gap-2">
                     <i class="fa-solid fa-plus-circle"></i>
-                    <span>إنشاء رابط موقع مستقل لمعلمة جديدة</span>
+                    <span>إنشاء رابط موقع مستقل جديد</span>
                 </h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1">اسم المدرسة *</label>
-                        <input type="text" id="newSchoolName" required placeholder="مثال: الثانوية الخامسة للبنات" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:border-amber-400 focus:outline-none">
+                        <label class="block text-xs font-bold text-slate-300 mb-1">مسمى المدرسة / الجهة (قابل للتعديل)</label>
+                        <input type="text" id="newSchoolLabel" value="المدرسة" placeholder="مثال: اسم المدرسة، المجمع، الروضة، المركز" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:border-amber-400 focus:outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1">المسمى في رأس الموقع *</label>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">اسم المدرسة / الجهة *</label>
+                        <input type="text" id="newSchoolName" required placeholder="مثال: الثانوية الخامسة أو مجمع النور التعليمي" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:border-amber-400 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">مسمى الإشراف في رأس الموقع *</label>
                         <select id="newTeacherLabel" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:border-amber-400 focus:outline-none">
+                            <option value="إشراف المعلم">إشراف المعلم</option>
                             <option value="إشراف المعلمة">إشراف المعلمة</option>
+                            <option value="إشراف المعلمين">إشراف المعلمين</option>
                             <option value="إشراف المعلمات">إشراف المعلمات</option>
+                            <option value="المعلم">المعلم</option>
                             <option value="المعلمة">المعلمة</option>
-                            <option value="المعلمات">المعلمات</option>
+                            <option value="إشراف">إشراف</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1">اسم المعلمة / المعلمات *</label>
-                        <input type="text" id="newTeacherName" required placeholder="مثال: أ. نورة العتيبي أو أ. نورة وأ. سارة" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:border-amber-400 focus:outline-none">
+                        <label class="block text-xs font-bold text-slate-300 mb-1">اسم المشرف/ـة أو المعلم/ـة *</label>
+                        <input type="text" id="newTeacherName" required placeholder="مثال: أ. محمد الأحمد / أ. نورة العتيبي" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:border-amber-400 focus:outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1">اسم مديرة المدرسة *</label>
-                        <input type="text" id="newPrincipalName" required placeholder="مثال: أ. سارة القحطاني" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:border-amber-400 focus:outline-none">
+                        <label class="block text-xs font-bold text-slate-300 mb-1">مسمى مدير/ـة المدرسة (قابل للتعديل)</label>
+                        <input type="text" id="newPrincipalLabel" value="مدير/ـة المدرسة" placeholder="مثال: مدير المدرسة، مديرة المدرسة، المشرف/ـة العام" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:border-amber-400 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">اسم مدير/ـة المدرسة *</label>
+                        <input type="text" id="newPrincipalName" required placeholder="مثال: أ. خالد السالم / أ. سارة القحطاني" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:border-amber-400 focus:outline-none">
                     </div>
                     <div class="sm:col-span-2">
-                        <label class="block text-xs font-bold text-slate-300 mb-1">رمز دخول المعلمة السري (خاص بها فقط) *</label>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">رمز دخول المشرف/ـة السري (خاص بهذا الرابط فقط) *</label>
                         <input type="text" id="newTeacherPin" required minlength="4" placeholder="مثال: 4829" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-amber-300 font-mono text-sm focus:border-amber-400 focus:outline-none">
                     </div>
                     <div class="sm:col-span-2">
-                        <label class="block text-xs font-bold text-slate-300 mb-1">شعار المدرسة للرابط الجديد (اختياري)</label>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">شعار المدرسة / الجهة للرابط الجديد (اختياري)</label>
                         <div class="flex flex-wrap items-center gap-3 bg-slate-900 border border-slate-600 rounded-xl p-2.5">
                             <div class="w-12 h-12 rounded-xl bg-slate-950 border border-amber-400/40 flex items-center justify-center overflow-hidden shrink-0 p-1">
                                 <img id="newTeacherLogoPreview" src="" alt="معاينة" class="hidden w-full h-full object-contain rounded-lg bg-white p-0.5">
                                 <i id="newTeacherLogoIcon" class="fa-solid fa-image text-slate-500 text-lg"></i>
                             </div>
                             <div class="flex-grow min-w-[140px]">
-                                <p id="newTeacherLogoStatus" class="text-[11px] text-slate-300">بدون شعار (يمكنكِ إضافته الآن أو لاحقاً)</p>
+                                <p id="newTeacherLogoStatus" class="text-[11px] text-slate-300">بدون شعار (يمكن إضافته الآن أو لاحقاً)</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <label for="newTeacherLogoInput" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer transition-all">
@@ -248,19 +259,19 @@
                 </button>
             </form>
 
-            <!-- قائمة روابط المعلمات المنشأة -->
+            <!-- قائمة الروابط المنشأة -->
             <div>
                 <h3 class="text-base font-bold text-white mb-3 flex items-center justify-between">
-                    <span>المواقع المستقلة للمعلمات (<span id="teachersCount">0</span>)</span>
+                    <span>المواقع المستقلة المنشأة (<span id="teachersCount">0</span>)</span>
                     <span class="text-xs font-normal text-slate-400">كل رابط معزول تماماً عن الآخر</span>
                 </h3>
                 <div id="teachersList" class="space-y-3 max-h-96 overflow-y-auto pr-1">
-                    <!-- يتم إدراج المعلمات هنا -->
+                    <!-- يتم إدراج الروابط هنا -->
                 </div>
             </div>
         </section>
 
-        <!-- شريط تحكم المعلمة صاحبة الرابط -->
+        <!-- شريط تحكم المشرف/ـة صاحب الرابط -->
         <section id="teacherControlBar" class="hidden bg-emerald-950 text-white rounded-3xl shadow-xl border-2 border-amber-400/70 p-5 sm:p-6 mb-8">
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
@@ -268,7 +279,7 @@
                         <i class="fa-solid fa-user-check"></i>
                     </div>
                     <div>
-                        <h2 class="text-base sm:text-lg font-bold text-amber-300">لوحة إشراف المعلمة</h2>
+                        <h2 class="text-base sm:text-lg font-bold text-amber-300">لوحة الإشراف</h2>
                         <p class="text-xs text-emerald-200/80">إدارة استقبال المشاركات، الإحصائيات، وحذف غير المناسب</p>
                     </div>
                 </div>
@@ -305,31 +316,34 @@
                         <strong id="adminStatParents" class="text-xl font-extrabold text-white">0</strong>
                     </div>
                     <div class="bg-emerald-900/60 border border-emerald-700 rounded-2xl p-3 text-center">
-                        <span class="block text-[11px] text-emerald-200">منسوبات المدرسة</span>
+                        <span class="block text-[11px] text-emerald-200">المنسوبون والمنسوبات</span>
                         <strong id="adminStatStaff" class="text-xl font-extrabold text-white">0</strong>
                     </div>
                 </div>
             </div>
 
-            <!-- نموذج تعديل المسمى وأسماء المعلمات في رأس الموقع -->
+            <!-- نموذج تعديل المسمى وأسماء المشرفين في رأس الموقع -->
             <form id="updateHeaderTeacherForm" class="mt-4 pt-4 border-t border-emerald-800/80">
                 <p class="text-xs font-bold text-amber-300 mb-2.5 flex items-center gap-1.5">
                     <i class="fa-solid fa-pen-to-square"></i>
-                    <span>تعديل بيانات الإشراف / المعلمات في رأس الموقع:</span>
+                    <span>تعديل بيانات الإشراف / المعلمين والمعلمات في رأس الموقع:</span>
                 </p>
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                     <div class="sm:col-span-4">
                         <select id="editTeacherLabelSelect" aria-label="اختيار المسمى" class="w-full px-3 py-2 rounded-xl bg-emerald-900/90 border border-emerald-700 text-white text-xs sm:text-sm focus:border-amber-400 focus:outline-none">
+                            <option value="إشراف المعلم">إشراف المعلم</option>
                             <option value="إشراف المعلمة">إشراف المعلمة</option>
+                            <option value="إشراف المعلمين">إشراف المعلمين</option>
                             <option value="إشراف المعلمات">إشراف المعلمات</option>
+                            <option value="المعلم">المعلم</option>
                             <option value="المعلمة">المعلمة</option>
-                            <option value="المعلمات">المعلمات</option>
+                            <option value="إشراف">إشراف</option>
                             <option value="custom">مسمى مخصص آخر...</option>
                         </select>
-                        <input type="text" id="editCustomTeacherLabel" placeholder="اكتبي المسمى..." class="hidden mt-2 w-full px-3 py-2 rounded-xl bg-emerald-900/90 border border-amber-400/70 text-white text-xs sm:text-sm focus:outline-none">
+                        <input type="text" id="editCustomTeacherLabel" placeholder="اكتب المسمى..." class="hidden mt-2 w-full px-3 py-2 rounded-xl bg-emerald-900/90 border border-amber-400/70 text-white text-xs sm:text-sm focus:outline-none">
                     </div>
                     <div class="sm:col-span-6">
-                        <input type="text" id="editTeacherNameInput" required placeholder="اكتبي اسم المعلمة أو أسماء المعلمات..." class="w-full px-3.5 py-2 rounded-xl bg-emerald-900/90 border border-emerald-700 text-white placeholder-emerald-300/50 text-xs sm:text-sm focus:border-amber-400 focus:outline-none">
+                        <input type="text" id="editTeacherNameInput" required placeholder="اكتب اسم المعلم/ـة أو أسماء المشرفين..." class="w-full px-3.5 py-2 rounded-xl bg-emerald-900/90 border border-emerald-700 text-white placeholder-emerald-300/50 text-xs sm:text-sm focus:border-amber-400 focus:outline-none">
                     </div>
                     <div class="sm:col-span-2">
                         <button type="submit" id="saveHeaderTeacherBtn" class="w-full h-full py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs sm:text-sm shadow transition-all cursor-pointer">
@@ -341,7 +355,7 @@
 
             <div class="mt-3 pt-3 border-t border-emerald-800/80 flex items-center gap-2 text-xs text-emerald-300/80">
                 <i class="fa-solid fa-circle-info text-amber-400"></i>
-                <span>ملاحظة: شعار المدرسة، اسم المدرسة، التصميم، والروابط محمية ومقفلة من قبل الإدارة العامة.</span>
+                <span>ملاحظة: الشعار، اسم المدرسة/الجهة، التصميم، والروابط محمية ومقفلة من قبل الإدارة العامة.</span>
             </div>
         </section>
 
@@ -382,7 +396,7 @@
                     <i class="fa-solid fa-chalkboard-user"></i>
                 </div>
                 <div>
-                    <span class="block text-xs text-slate-500 font-medium">منسوبات المدرسة</span>
+                    <span class="block text-xs text-slate-500 font-medium">المنسوبون والمنسوبات</span>
                     <strong id="publicStatStaff" class="text-xl sm:text-2xl font-extrabold text-amber-800">0</strong>
                 </div>
             </div>
@@ -395,7 +409,7 @@
             </div>
             <h2 class="text-xl font-bold text-emerald-950 mb-2">تم إيقاف استقبال المشاركات الجديدة حالياً</h2>
             <p class="text-sm text-slate-600 max-w-md mx-auto">
-                أغلقت المعلمة باب إضافة المشاركات في الوقت الحالي. يمكنك تصفح ومشاهدة جميع المشاركات الرائعة في الفئات الثلاث بالأسفل.
+                تم إغلاق باب إضافة المشاركات في الوقت الحالي من قبل الإشراف. يمكنكم تصفح ومشاهدة جميع المشاركات الرائعة في الفئات الثلاث بالأسفل.
             </p>
         </div>
 
@@ -443,8 +457,8 @@
                                 <i class="fa-solid fa-chalkboard-user"></i>
                             </div>
                             <div>
-                                <span class="block text-sm font-extrabold">منسوبات المدرسة</span>
-                                <span class="block text-[11px] text-slate-500 font-normal">الإدارة والمعلمات والكادر</span>
+                                <span class="block text-sm font-extrabold">المنسوبون والمنسوبات</span>
+                                <span class="block text-[11px] text-slate-500 font-normal">الإدارة والمعلمون والمعلمات والكادر</span>
                             </div>
                         </button>
                     </div>
@@ -607,7 +621,7 @@
                 </button>
                 <button type="button" data-wall-tab="staff" class="wall-tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-slate-700 hover:bg-sand-100 font-bold text-xs sm:text-sm transition-all cursor-pointer">
                     <i class="fa-solid fa-chalkboard-user text-amber-600"></i>
-                    <span>منسوبات المدرسة</span>
+                    <span>المنسوبون والمنسوبات</span>
                     <span id="tabCountStaff" class="px-2 py-0.5 rounded-full text-[11px] bg-amber-100 text-amber-900">0</span>
                 </button>
             </div>
@@ -673,7 +687,7 @@
                 <div id="grid_parents" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
             </div>
 
-            <!-- 3. حائط منسوبات المدرسة -->
+            <!-- 3. حائط المنسوبين والمنسوبات -->
             <div id="wallSection_staff" class="wall-category-section hidden space-y-5">
                 <div class="flex items-center justify-between bg-gradient-to-l from-emerald-950 via-emerald-900 to-amber-900 text-white px-5 py-3.5 rounded-2xl shadow-md">
                     <div class="flex items-center gap-3">
@@ -681,8 +695,8 @@
                             <i class="fa-solid fa-chalkboard-user"></i>
                         </div>
                         <div>
-                            <h3 class="font-bold text-base sm:text-lg text-amber-300">حائط مشاركات منسوبات المدرسة</h3>
-                            <p class="text-[11px] text-amber-100/80">بوح وعطاء القيادة المدرسية والمعلمات والكادر الإداري</p>
+                            <h3 class="font-bold text-base sm:text-lg text-amber-300">حائط مشاركات المنسوبين والمنسوبات</h3>
+                            <p class="text-[11px] text-amber-100/80">بوح وعطاء القيادة المدرسية والمعلمين والمعلمات والكادر الإداري</p>
                         </div>
                     </div>
                     <span class="px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold">
@@ -694,8 +708,8 @@
                     <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xl">
                         <i class="fa-solid fa-chalkboard-user"></i>
                     </div>
-                    <h4 class="text-base font-bold text-emerald-950 mb-1">لا توجد مشاركات في حائط منسوبات المدرسة بعد</h4>
-                    <p class="text-xs text-slate-500">شاركننا كلماتكن المضيئة احتفاءً بلغتنا الخالدة!</p>
+                    <h4 class="text-base font-bold text-emerald-950 mb-1">لا توجد مشاركات في حائط المنسوبين والمنسوبات بعد</h4>
+                    <p class="text-xs text-slate-500">شاركونا كلماتكم المضيئة احتفاءً بلغتنا الخالدة!</p>
                 </div>
 
                 <div id="grid_staff" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
@@ -726,36 +740,36 @@
 
             <div class="grid grid-cols-2 gap-2 p-1 bg-sand-100 rounded-2xl mb-5">
                 <button type="button" id="tabTeacherLogin" class="py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-900 text-white transition-all cursor-pointer">
-                    دخول المعلمة (صاحبة الرابط)
+                    دخول المشرف/ـة (صاحب الرابط)
                 </button>
                 <button type="button" id="tabAdminLogin" class="py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-emerald-950 transition-all cursor-pointer">
-                    دخول المسؤولة العامة
+                    دخول الإدارة العامة
                 </button>
             </div>
 
             <form id="teacherLoginForm" class="space-y-4">
                 <p class="text-xs text-slate-600 leading-relaxed">
-                    أدخلي رمز الدخول الخاص برابطكِ للتحكم في استقبال المشاركات، حذف غير المناسب، وتحميل الملفات.
+                    أدخل رمز الدخول الخاص برابطك للتحكم في استقبال المشاركات، حذف غير المناسب، وتحميل الملفات.
                 </p>
                 <div>
-                    <label class="block text-xs font-bold text-emerald-950 mb-1">رمز المعلمة السري</label>
-                    <input type="password" id="teacherPinInput" required placeholder="أدخلي الرمز السري..." class="w-full px-4 py-3 bg-sand-50 border border-sand-200 rounded-2xl text-center font-mono text-lg tracking-widest focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                    <label class="block text-xs font-bold text-emerald-950 mb-1">رمز المشرف/ـة السري</label>
+                    <input type="password" id="teacherPinInput" required placeholder="أدخل الرمز السري..." class="w-full px-4 py-3 bg-sand-50 border border-sand-200 rounded-2xl text-center font-mono text-lg tracking-widest focus:outline-none focus:ring-2 focus:ring-emerald-700">
                 </div>
                 <button type="submit" id="verifyTeacherBtn" class="w-full py-3 rounded-2xl bg-emerald-900 hover:bg-emerald-800 text-amber-300 font-bold text-sm shadow-md cursor-pointer">
-                    تحقق ودخول لوحة المعلمة
+                    تحقق ودخول لوحة الإشراف
                 </button>
             </form>
 
             <form id="adminLoginForm" class="hidden space-y-4">
                 <p class="text-xs text-slate-600 leading-relaxed">
-                    أدخلي الرمز السري للمسؤولة العامة لإنشاء روابط مستقلة للمعلمات وإدارة جميع المواقع.
+                    أدخل الرمز السري للإدارة العامة لإنشاء روابط مستقلة وإدارة جميع المواقع.
                 </p>
                 <div>
-                    <label class="block text-xs font-bold text-emerald-950 mb-1">رمز المسؤولة العامة</label>
-                    <input type="password" id="adminPinInput" required placeholder="أدخلي الرمز الرئيسي..." class="w-full px-4 py-3 bg-sand-50 border border-sand-200 rounded-2xl text-center font-mono text-lg tracking-widest focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <label class="block text-xs font-bold text-emerald-950 mb-1">رمز الإدارة العامة</label>
+                    <input type="password" id="adminPinInput" required placeholder="أدخل الرمز الرئيسي..." class="w-full px-4 py-3 bg-sand-50 border border-sand-200 rounded-2xl text-center font-mono text-lg tracking-widest focus:outline-none focus:ring-2 focus:ring-amber-500">
                 </div>
                 <button type="submit" id="verifyAdminBtn" class="w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-sm shadow-md cursor-pointer">
-                    دخول المسؤولة العامة
+                    دخول الإدارة العامة
                 </button>
             </form>
         </div>
@@ -769,7 +783,7 @@
             </div>
             <h3 class="text-lg font-bold text-slate-900 mb-1">تأكيد حذف المشاركة</h3>
             <p class="text-xs sm:text-sm text-slate-600 mb-5">
-                هل أنتِ متأكدة من حذف هذه المشاركة نهائياً من قاعدة البيانات؟ لا يمكن التراجع عن هذا الإجراء.
+                هل أنت متأكد من حذف هذه المشاركة نهائياً من قاعدة البيانات؟ لا يمكن التراجع عن هذا الإجراء.
             </p>
             <div class="flex items-center gap-3">
                 <button type="button" id="confirmDeleteBtn" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm cursor-pointer">
@@ -795,7 +809,7 @@
                 </button>
             </div>
             <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-                انسخي الرابط أدناه وشاركيه مع الطلاب والطالبات وأولياء الأمور ومنسوبات المدرسة ليتمكنوا من إضافة رسائلهم ومشاهدة المشاركات:
+                انسخ الرابط أدناه وشاركه مع الطلاب والطالبات وأولياء الأمور والمنسوبين والمنسوبات والزوار ليتمكنوا من إضافة رسائلهم ومشاهدة المشاركات:
             </p>
             <div class="flex items-center gap-2 bg-sand-50 p-2 rounded-2xl border border-sand-200 mb-4">
                 <input type="text" id="shareUrlInput" readonly class="w-full bg-transparent text-xs sm:text-sm text-slate-700 px-2 focus:outline-none text-left" dir="ltr">
@@ -844,10 +858,12 @@
         let currentRole = 'student';
         let verifiedTeacherPin = null;
         let siteConfig = {
-            schoolName: 'المتوسطة / الثانوية للبنات',
-            teacherLabel: 'إشراف المعلمة',
-            teacherName: 'معلمة اللغة العربية',
-            principalName: 'مديرة المدرسة',
+            schoolLabel: 'المدرسة',
+            schoolName: 'مدرسة اللغة العربية النموذجية',
+            teacherLabel: 'إشراف',
+            teacherName: 'معلم/ـة اللغة العربية',
+            principalLabel: 'إدارة المدرسة',
+            principalName: 'مدير/ـة المدرسة',
             schoolLogoUrl: '',
             isOpen: true,
             teacherPin: '1234'
@@ -874,12 +890,14 @@
         const submissionsClosedBanner = document.getElementById('submissionsClosedBanner');
         const submissionFormSection = document.getElementById('submissionFormSection');
 
+        const displaySchoolLabel = document.getElementById('displaySchoolLabel');
         const displaySchoolName = document.getElementById('displaySchoolName');
         const displayTeacherLabel = document.getElementById('displayTeacherLabel');
         const displayTeacherName = document.getElementById('displayTeacherName');
+        const displayPrincipalLabel = document.getElementById('displayPrincipalLabel');
         const displayPrincipalName = document.getElementById('displayPrincipalName');
 
-        // عناصر شعار المدرسة
+        // عناصر شعار الجهة
         const schoolLogoHeroContainer = document.getElementById('schoolLogoHeroContainer');
         const heroSchoolLogoImg = document.getElementById('heroSchoolLogoImg');
         const adminLogoPreviewImg = document.getElementById('adminLogoPreviewImg');
@@ -953,10 +971,10 @@
                 avatarGradient: 'from-teal-900 to-emerald-800'
             },
             staff: {
-                label: 'منسوبات المدرسة',
-                shortLabel: 'منسوبة مدرسة',
-                namePrompt: 'اسم منسوبة المدرسة والمسمى (اختياري)',
-                namePlaceholder: 'مثال: أ. نورة العتيبي - معلمة لغة عربية...',
+                label: 'المنسوبون والمنسوبات',
+                shortLabel: 'منسوب / منسوبة',
+                namePrompt: 'اسم المنسوب / المنسوبة والمسمى (اختياري)',
+                namePlaceholder: 'مثال: أ. محمد الأحمد / أ. نورة العتيبي - معلم/ـة...',
                 icon: 'fa-chalkboard-user',
                 pillClass: 'bg-amber-100 text-amber-900 border-amber-200',
                 avatarGradient: 'from-emerald-950 to-amber-900'
@@ -966,26 +984,33 @@
         function buildTeacherShareUrl(baseUrl, site) {
             const params = new URLSearchParams();
             params.set('site', site.siteId || siteId);
+            if (site.schoolLabel) params.set('scl', site.schoolLabel);
             if (site.schoolName) params.set('sc', site.schoolName);
             if (site.teacherLabel) params.set('tl', site.teacherLabel);
             if (site.teacherName) params.set('tn', site.teacherName);
+            if (site.principalLabel) params.set('pnl', site.principalLabel);
             if (site.principalName) params.set('pn', site.principalName);
             return `${baseUrl}?${params.toString()}`;
         }
 
         function applySiteConfigToUI(data) {
             if (!data) return;
-            const rawLabel = (data.teacherLabel || 'إشراف المعلمة').replace(/:+$/, '').trim();
+            const rawSchoolLabel = (data.schoolLabel || 'المدرسة').replace(/:+$/, '').trim();
+            const rawLabel = (data.teacherLabel || 'إشراف').replace(/:+$/, '').trim();
+            const rawPrincipalLabel = (data.principalLabel || 'إدارة المدرسة').replace(/:+$/, '').trim();
+
+            displaySchoolLabel.textContent = `${rawSchoolLabel}:`;
             displaySchoolName.textContent = data.schoolName || 'مدرسة اللغة العربية';
             displayTeacherLabel.textContent = `${rawLabel}:`;
-            displayTeacherName.textContent = data.teacherName || 'معلمة اللغة العربية';
-            displayPrincipalName.textContent = data.principalName || 'مديرة المدرسة';
+            displayTeacherName.textContent = data.teacherName || 'معلم/ـة اللغة العربية';
+            displayPrincipalLabel.textContent = `${rawPrincipalLabel}:`;
+            displayPrincipalName.textContent = data.principalName || 'مدير/ـة المدرسة';
 
             if (data.schoolLogoUrl !== undefined) {
                 updateSchoolLogoUI(data.schoolLogoUrl || '');
             }
 
-            const standardLabels = ['إشراف المعلمة', 'إشراف المعلمات', 'المعلمة', 'المعلمات'];
+            const standardLabels = ['إشراف المعلم', 'إشراف المعلمة', 'إشراف المعلمين', 'إشراف المعلمات', 'المعلم', 'المعلمة', 'إشراف'];
             if (standardLabels.includes(rawLabel)) {
                 editTeacherLabelSelect.value = rawLabel;
                 editCustomTeacherLabel.classList.add('hidden');
@@ -1008,17 +1033,21 @@
                 }
             } catch {}
 
+            const urlSchoolLabel = urlParams.get('scl');
             const urlSchool = urlParams.get('sc');
             const urlLabel = urlParams.get('tl');
             const urlTeacher = urlParams.get('tn');
+            const urlPrincipalLabel = urlParams.get('pnl');
             const urlPrincipal = urlParams.get('pn');
 
-            if (urlSchool || urlLabel || urlTeacher || urlPrincipal) {
+            if (urlSchoolLabel || urlSchool || urlLabel || urlTeacher || urlPrincipalLabel || urlPrincipal) {
                 instantConfig = {
                     ...(instantConfig || {}),
+                    ...(urlSchoolLabel ? { schoolLabel: urlSchoolLabel } : {}),
                     ...(urlSchool ? { schoolName: urlSchool } : {}),
                     ...(urlLabel ? { teacherLabel: urlLabel } : {}),
                     ...(urlTeacher ? { teacherName: urlTeacher } : {}),
+                    ...(urlPrincipalLabel ? { principalLabel: urlPrincipalLabel } : {}),
                     ...(urlPrincipal ? { principalName: urlPrincipal } : {})
                 };
             }
@@ -1059,7 +1088,7 @@
                 adminLogoPreviewImg.src = logoUrl;
                 adminLogoPreviewImg.classList.remove('hidden');
                 adminLogoPlaceholderIcon.classList.add('hidden');
-                adminLogoStatusText.textContent = 'شعار المدرسة مفعّل لهذا الرابط ومعروض للزوار';
+                adminLogoStatusText.textContent = 'الشعار مفعّل لهذا الرابط ومعروض للزوار';
                 uploadLogoBtnLabel.textContent = 'تغيير / استبدال الشعار';
                 deleteSchoolLogoBtn.classList.remove('hidden');
             } else {
@@ -1083,20 +1112,20 @@
             if (currentRole === 'super_admin') {
                 roleBadge.classList.remove('hidden');
                 roleBadge.classList.add('inline-flex');
-                roleBadgeText.textContent = 'المسؤولة العامة';
+                roleBadgeText.textContent = 'الإدارة العامة';
                 authBtnLabel.textContent = 'لوحة الإدارة مفعّلة';
                 superAdminPanel.classList.remove('hidden');
                 loadAllTeachersForAdmin();
             } else if (currentRole === 'teacher') {
                 roleBadge.classList.remove('hidden');
                 roleBadge.classList.add('inline-flex');
-                roleBadgeText.textContent = 'المعلمة (صاحبة الرابط)';
-                authBtnLabel.textContent = 'وضع إشراف المعلمة';
+                roleBadgeText.textContent = 'الإشراف (صاحب الرابط)';
+                authBtnLabel.textContent = 'وضع الإشراف';
                 teacherControlBar.classList.remove('hidden');
             } else {
                 roleBadge.classList.add('hidden');
                 roleBadge.classList.remove('inline-flex');
-                authBtnLabel.textContent = 'دخول المعلمة / الإدارة';
+                authBtnLabel.textContent = 'دخول المعلم/ة أو الإدارة';
             }
 
             updateSubmissionAvailabilityUI();
@@ -1170,10 +1199,12 @@
                 if (!snap.exists() && siteId === 'default') {
                     await setDoc(siteDocRef, {
                         siteId: 'default',
+                        schoolLabel: 'المدرسة',
                         schoolName: 'مدرسة اللغة العربية النموذجية',
-                        teacherLabel: 'إشراف المعلمة',
-                        teacherName: 'معلمة اللغة العربية',
-                        principalName: 'مديرة المدرسة',
+                        teacherLabel: 'إشراف',
+                        teacherName: 'معلم/ـة اللغة العربية',
+                        principalLabel: 'إدارة المدرسة',
+                        principalName: 'مدير/ـة المدرسة',
                         schoolLogoUrl: '',
                         teacherPin: '1234',
                         isOpen: true,
@@ -1195,9 +1226,11 @@
 
                     try {
                         localStorage.setItem(SITE_CACHE_KEY, JSON.stringify({
+                            schoolLabel: siteConfig.schoolLabel || 'المدرسة',
                             schoolName: siteConfig.schoolName || '',
-                            teacherLabel: siteConfig.teacherLabel || 'إشراف المعلمة',
+                            teacherLabel: siteConfig.teacherLabel || 'إشراف',
                             teacherName: siteConfig.teacherName || '',
+                            principalLabel: siteConfig.principalLabel || 'إدارة المدرسة',
                             principalName: siteConfig.principalName || '',
                             schoolLogoUrl: siteConfig.schoolLogoUrl || '',
                             isOpen: siteConfig.isOpen !== false
@@ -1210,7 +1243,7 @@
                     }
                     updateRoleUI();
                 } else if (siteId !== 'default') {
-                    showToast('عذراً، رابط المعلمة المطلوب غير موجود أو تم حذفه.', true);
+                    showToast('عذراً، الرابط المطلوب غير موجود أو تم حذفه.', true);
                 }
             }, (error) => {
                 console.error("خطأ في قراءة إعدادات الموقع:", error);
@@ -1243,12 +1276,12 @@
             });
         }
 
-        // رفع أو استبدال شعار المدرسة وحفظه في قاعدة البيانات (حصرية للمسؤولة العامة فقط)
+        // رفع أو استبدال الشعار وحفظه في قاعدة البيانات (حصرية للإدارة العامة فقط)
         schoolLogoUploadInput.addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
             if (currentRole !== 'super_admin') {
-                showToast('صلاحية مرفوضة: إدارة شعار المدرسة متاحة للمسؤولة العامة فقط.', true);
+                showToast('صلاحية مرفوضة: إدارة الشعار متاحة للإدارة العامة فقط.', true);
                 schoolLogoUploadInput.value = '';
                 return;
             }
@@ -1305,7 +1338,7 @@
 
                         siteConfig.schoolLogoUrl = compressedLogo;
                         updateSchoolLogoUI(compressedLogo);
-                        showToast('تم حفظ شعار المدرسة لهذا الرابط بنجاح!');
+                        showToast('تم حفظ الشعار لهذا الرابط بنجاح!');
                     } catch (err) {
                         console.error(err);
                         showToast('حدث خطأ أثناء حفظ الشعار في قاعدة البيانات.', true);
@@ -1319,10 +1352,10 @@
             reader.readAsDataURL(file);
         });
 
-        // حذف شعار المدرسة من هذا الرابط (حصرية للمسؤولة العامة فقط)
+        // حذف الشعار من هذا الرابط (حصرية للإدارة العامة فقط)
         deleteSchoolLogoBtn.addEventListener('click', async () => {
             if (currentRole !== 'super_admin') {
-                showToast('صلاحية مرفوضة: حذف شعار المدرسة متاح للمسؤولة العامة فقط.', true);
+                showToast('صلاحية مرفوضة: حذف الشعار متاح للإدارة العامة فقط.', true);
                 return;
             }
             deleteSchoolLogoBtn.disabled = true;
@@ -1459,16 +1492,16 @@
                     authModal.classList.add('hidden');
                     authModal.classList.remove('flex');
                     updateRoleUI();
-                    showToast(`أهلاً بكِ أستاذة ${snap.data().teacherName}، تم تفعيل صلاحيات الإشراف.`);
+                    showToast(`مرحباً ${snap.data().teacherName}، تم تفعيل صلاحيات الإشراف بنجاح.`);
                 } else {
-                    showToast('رمز المعلمة غير صحيح لهذا الرابط! لا يمكنكِ الوصول للوحة تحكم معلمة أخرى.', true);
+                    showToast('رمز الإشراف غير صحيح لهذا الرابط! لا يمكن الوصول للوحة تحكم رابط آخر.', true);
                 }
             } catch (err) {
                 console.error(err);
                 showToast('حدث خطأ أثناء التحقق من الصلاحيات.', true);
             } finally {
                 verifyBtn.disabled = false;
-                verifyBtn.textContent = 'تحقق ودخول لوحة المعلمة';
+                verifyBtn.textContent = 'تحقق ودخول لوحة الإشراف';
             }
         });
 
@@ -1483,9 +1516,9 @@
                 authModal.classList.add('hidden');
                 authModal.classList.remove('flex');
                 updateRoleUI();
-                showToast('مرحباً بكِ في لوحة تحكم المسؤولة العامة.');
+                showToast('مرحباً بكم في لوحة تحكم الإدارة العامة.');
             } else {
-                showToast('رمز المسؤولة العامة غير صحيح!', true);
+                showToast('رمز الإدارة العامة غير صحيح!', true);
             }
         });
 
@@ -1493,19 +1526,19 @@
             currentRole = 'student';
             verifiedTeacherPin = null;
             updateRoleUI();
-            showToast('تم الخروج من وضع إشراف المعلمة.');
+            showToast('تم الخروج من وضع الإشراف.');
         });
 
         document.getElementById('adminLogoutBtn').addEventListener('click', () => {
             currentRole = 'student';
             updateRoleUI();
-            showToast('تم الخروج من لوحة المسؤولة العامة.');
+            showToast('تم الخروج من لوحة الإدارة العامة.');
         });
 
         toggleSubmissionsBtn.addEventListener('click', async () => {
             if (!currentUser) return;
             if (currentRole !== 'teacher' && currentRole !== 'super_admin') {
-                showToast('صلاحية مرفوضة: هذا الإجراء متاح للمعلمة صاحبة الرابط فقط.', true);
+                showToast('صلاحية مرفوضة: هذا الإجراء متاح لصاحب الرابط فقط.', true);
                 return;
             }
 
@@ -1515,7 +1548,7 @@
                 
                 if (!snap.exists()) return;
                 if (currentRole === 'teacher' && snap.data().teacherPin !== verifiedTeacherPin) {
-                    showToast('فشل التحقق من هوية المعلمة صاحبة الرابط.', true);
+                    showToast('فشل التحقق من هوية صاحب الرابط.', true);
                     return;
                 }
 
@@ -1545,7 +1578,7 @@
             e.preventDefault();
             if (!currentUser) return;
             if (currentRole !== 'teacher' && currentRole !== 'super_admin') {
-                showToast('صلاحية مرفوضة: هذا التعديل متاح للمعلمة صاحبة الرابط فقط.', true);
+                showToast('صلاحية مرفوضة: هذا التعديل متاح لصاحب الرابط فقط.', true);
                 return;
             }
 
@@ -1560,7 +1593,7 @@
                 return;
             }
             if (!updatedTeacherName) {
-                showToast('يرجى كتابة اسم المعلمة أو أسماء المعلمات.', true);
+                showToast('يرجى كتابة اسم المشرف/ـة أو المعلم/ـة.', true);
                 editTeacherNameInput.focus();
                 return;
             }
@@ -1573,7 +1606,7 @@
                 const snap = await getDoc(siteDocRef);
                 if (!snap.exists()) return;
                 if (currentRole === 'teacher' && snap.data().teacherPin !== verifiedTeacherPin) {
-                    showToast('فشل التحقق من هوية المعلمة صاحبة الرابط.', true);
+                    showToast('فشل التحقق من هوية صاحب الرابط.', true);
                     return;
                 }
 
@@ -1583,7 +1616,7 @@
                     updatedAtMillis: Date.now()
                 });
 
-                showToast('تم حفظ وتحديث المسمى وأسماء المعلمات في رأس الموقع بنجاح!');
+                showToast('تم حفظ وتحديث المسمى والاسم في رأس الموقع بنجاح!');
             } catch (err) {
                 console.error(err);
                 showToast('حدث خطأ أثناء حفظ البيانات، يرجى المحاولة مرة أخرى.', true);
@@ -1599,7 +1632,7 @@
 
         window.requestDeleteContribution = function(docId) {
             if (currentRole !== 'teacher' && currentRole !== 'super_admin') {
-                showToast('عذراً، هذا الإجراء متاح للمعلمة أو الإدارة فقط.', true);
+                showToast('عذراً، هذا الإجراء متاح للإشراف أو الإدارة فقط.', true);
                 return;
             }
             pendingDeleteId = docId;
@@ -1624,7 +1657,7 @@
                 const siteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'teacher_sites', siteId);
                 const snap = await getDoc(siteDocRef);
                 if (currentRole === 'teacher' && (!snap.exists() || snap.data().teacherPin !== verifiedTeacherPin)) {
-                    showToast('غير مصرح لكِ بالحذف في هذا الرابط.', true);
+                    showToast('غير مصرح بالحذف في هذا الرابط.', true);
                     return;
                 }
 
@@ -1656,14 +1689,14 @@
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-            showToast('بدأ تحميل الملف إلى جهازكِ.');
+            showToast('بدأ تحميل الملف إلى جهازك.');
         };
 
         const createTeacherForm = document.getElementById('createTeacherForm');
         const teachersList = document.getElementById('teachersList');
         const teachersCount = document.getElementById('teachersCount');
 
-        // عناصر رفع الشعار الاختياري عند إنشاء رابط معلمة جديدة
+        // عناصر رفع الشعار الاختياري عند إنشاء رابط جديد
         let newTeacherLogoDataUrl = '';
         const newTeacherLogoInput = document.getElementById('newTeacherLogoInput');
         const newTeacherLogoPreview = document.getElementById('newTeacherLogoPreview');
@@ -1677,7 +1710,7 @@
             newTeacherLogoPreview.src = '';
             newTeacherLogoPreview.classList.add('hidden');
             newTeacherLogoIcon.classList.remove('hidden');
-            newTeacherLogoStatus.textContent = 'بدون شعار (يمكنكِ إضافته الآن أو لاحقاً)';
+            newTeacherLogoStatus.textContent = 'بدون شعار (يمكن إضافته الآن أو لاحقاً)';
             clearNewTeacherLogoBtn.classList.add('hidden');
         }
 
@@ -1734,9 +1767,11 @@
             e.preventDefault();
             if (currentRole !== 'super_admin' || !currentUser) return;
 
+            const schoolLabel = (document.getElementById('newSchoolLabel').value.replace(/:+$/, '').trim()) || 'المدرسة';
             const schoolName = document.getElementById('newSchoolName').value.trim();
             const teacherLabel = document.getElementById('newTeacherLabel').value.trim();
             const teacherName = document.getElementById('newTeacherName').value.trim();
+            const principalLabel = (document.getElementById('newPrincipalLabel').value.replace(/:+$/, '').trim()) || 'إدارة المدرسة';
             const principalName = document.getElementById('newPrincipalName').value.trim();
             const teacherPin = document.getElementById('newTeacherPin').value.trim();
 
@@ -1749,9 +1784,11 @@
 
                 await setDoc(newSiteDocRef, {
                     siteId: newSiteId,
+                    schoolLabel,
                     schoolName,
                     teacherLabel,
                     teacherName,
+                    principalLabel,
                     principalName,
                     teacherPin,
                     schoolLogoUrl: newTeacherLogoDataUrl || '',
@@ -1764,7 +1801,7 @@
                 showToast(`تم إنشاء رابط مستقل خاص بـ (${teacherName}) بنجاح!`);
             } catch (err) {
                 console.error(err);
-                showToast('حدث خطأ أثناء إنشاء رابط المعلمة.', true);
+                showToast('حدث خطأ أثناء إنشاء الرابط المستقل.', true);
             } finally {
                 createBtn.disabled = false;
             }
@@ -1788,16 +1825,18 @@
                 sites.forEach(site => {
                     const fullTeacherUrl = buildTeacherShareUrl(baseUrl, site);
                     const safeCopyUrl = fullTeacherUrl.replace(/'/g, "\\'");
+                    const sLabel = escapeHTML((site.schoolLabel || 'المدرسة').replace(/:+$/, '').trim());
+                    const pLabel = escapeHTML((site.principalLabel || 'إدارة المدرسة').replace(/:+$/, '').trim());
                     const itemDiv = document.createElement('div');
                     itemDiv.className = 'p-4 rounded-2xl bg-slate-800 border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
                     itemDiv.innerHTML = `
                         <div class="space-y-1">
                             <div class="flex items-center gap-2">
                                 <span class="font-bold text-amber-300 text-sm">${escapeHTML(site.teacherName)}</span>
-                                <span class="text-xs px-2 py-0.5 rounded-full bg-slate-700 text-slate-300">${escapeHTML(site.schoolName)}</span>
+                                <span class="text-xs px-2 py-0.5 rounded-full bg-slate-700 text-slate-300">${sLabel}: ${escapeHTML(site.schoolName)}</span>
                             </div>
                             <div class="text-xs text-slate-400">
-                                المديرة: ${escapeHTML(site.principalName)} • رمز المعلمة: <span class="font-mono text-emerald-400 font-bold">${escapeHTML(site.teacherPin)}</span>
+                                ${pLabel}: ${escapeHTML(site.principalName)} • رمز الدخول: <span class="font-mono text-emerald-400 font-bold">${escapeHTML(site.teacherPin)}</span>
                             </div>
                             <div class="text-[11px] font-mono text-slate-300 bg-slate-900 px-2.5 py-1 rounded-lg truncate max-w-md" dir="ltr">
                                 ${fullTeacherUrl}
@@ -1826,7 +1865,7 @@
             tempInput.select();
             document.execCommand('copy');
             document.body.removeChild(tempInput);
-            showToast('تم نسخ رابط المعلمة المستقل بنجاح!');
+            showToast('تم نسخ الرابط المستقل بنجاح!');
         };
 
         messageTextInput.addEventListener('input', () => {
@@ -2047,7 +2086,7 @@
                 const siteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'teacher_sites', siteId);
                 const siteSnap = await getDoc(siteDocRef);
                 if (siteSnap.exists() && siteSnap.data().isOpen === false && currentRole === 'student') {
-                    showToast('عذراً، أوقفت المعلمة استقبال المشاركات الجديدة حالياً.', true);
+                    showToast('عذراً، تم إيقاف استقبال المشاركات الجديدة حالياً.', true);
                     updateSubmissionAvailabilityUI();
                     return;
                 }
@@ -2230,7 +2269,7 @@
                 staff: allContributions.filter(i => i.category === 'staff').length
             };
 
-            // تحديث الإحصائيات العامة وفي لوحة تحكم المعلمة
+            // تحديث الإحصائيات العامة وفي لوحة الإشراف
             document.getElementById('publicStatTotal').textContent = totalAll;
             document.getElementById('publicStatStudents').textContent = countByCat.students;
             document.getElementById('publicStatParents').textContent = countByCat.parents;
@@ -2308,7 +2347,7 @@
             shareUrlInput.select();
             shareUrlInput.setSelectionRange(0, 99999);
             document.execCommand('copy');
-            showToast('تم نسخ رابط الموقع بنجاح! يمكنكِ مشاركته مع الجميع الآن.');
+            showToast('تم نسخ رابط الموقع بنجاح! يمكنك مشاركته مع الجميع الآن.');
             shareModal.classList.add('hidden');
             shareModal.classList.remove('flex');
         });
